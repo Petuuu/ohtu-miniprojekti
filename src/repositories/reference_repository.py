@@ -1,6 +1,6 @@
 """Stores references in database."""
 
-from sqlalchemy import Table, delete, insert, select
+from sqlalchemy import Table, delete, insert, or_, select
 
 from config import db
 from models.reference import Reference
@@ -37,6 +37,16 @@ class ReferenceRepository:
     def get_references(self) -> list[Reference]:
         """Retrieves all references using select()."""
         stmt = select(self.table)
+        rows = self.session.execute(stmt).all()
+
+        return [Reference(**row._asdict()) for row in rows]
+
+    def search_references(self, search_word: str) -> list[Reference]:
+        """Finds references whose key or title contains the search word."""
+        pattern = f"%{search_word}%"
+        stmt = select(self.table).where(
+            or_(self.table.c.key.ilike(pattern), self.table.c.title.ilike(pattern))
+        )
         rows = self.session.execute(stmt).all()
 
         return [Reference(**row._asdict()) for row in rows]
