@@ -11,7 +11,7 @@
             <li>
                 <h2>{{ reference.title or reference.key }}</h2>
                 <ul>
-                    {% for attribute, value in reference._dict.items() %}
+                    {% for attribute, value in reference.dict.items() %}
                         {% if value %}
                             <li>{{ attribute }}: {{ value }}</li>
                         {% endif %}

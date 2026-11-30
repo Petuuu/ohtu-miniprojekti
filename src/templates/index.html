@@ -38,7 +38,7 @@
             <article class="reference">
                 <h3>{{ reference.title }}</h3>
                 <dl>
-                    {% for attribute, value in reference._dict.items() %}
+                    {% for attribute, value in reference.dict.items() %}
                         {% if value %}
                             <dt>{{ attribute }}</dt>
                             <dd>{{ value }}</dd>
