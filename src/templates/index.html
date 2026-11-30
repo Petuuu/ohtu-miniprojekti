@@ -18,7 +18,12 @@
     <button type="submit">Search</button>
 </form>
 
-<h2>References:</h2>
+<div style="display: flex; justify-content: space-between;">
+    <h2>References:</h2>
+    <form action="{{ url_for('generate_bibtex') }}" method="post">
+        <button type="submit">Generate Bibtex</button>
+    </form>
+</div>
 <ul>
 
     {% for reference in references %}
