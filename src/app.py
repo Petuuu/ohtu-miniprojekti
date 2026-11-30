@@ -201,7 +201,12 @@ def remove_reference(key):
 def edit_reference(key):
     if request.method == "GET":
         reference = reference_service.find_by_key(key)
-        return render_template("edit.html", reference=reference)
+        return render_template(
+            "edit.html",
+            reference=reference,
+            required_fields=required_fields,
+            fields=keys,
+        )
     if request.method == "POST":
         args = {}
         for _key in keys:

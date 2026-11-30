@@ -1,0 +1,62 @@
+<form action="{{ form_action }}" method="post">
+    <label for="entry_type">Type*</label>
+    <select id="entry_type" name="entry_type" required>
+        {% for entry_type in required_fields %}
+        <option value="{{ entry_type }}" {% if form_values.get('entry_type', 'article') == entry_type %}selected{% endif %}>{{ entry_type|capitalize }}</option>
+        {% endfor %}
+    </select>
+    <br />
+
+    {% set selected_type = form_values.get('entry_type', 'article') %}
+    {% if selected_type not in required_fields %}{% set selected_type = 'article' %}{% endif %}
+    {% macro field_input(field) %}
+        <div data-field="{{ field }}">
+            <label for="{{ field }}">{{ field.replace('_', ' ')|capitalize }}{% if field in required_fields[selected_type][0] %}*{% endif %}</label>
+            {% if field == 'note' %}
+            <textarea id="{{ field }}" name="{{ field }}" rows="5" cols="33" {% if field in required_fields[selected_type][0] %}required{% endif %}>{{ form_values.get(field, '') or '' }}</textarea>
+            {% else %}
+            <input type="text" id="{{ field }}" name="{{ field }}" value="{{ form_values.get(field, '') or '' }}" {% if field in required_fields[selected_type][0] %}required{% endif %}>
+            {% endif %}
+            <br />
+        </div>
+    {% endmacro %}
+
+    <h3>Required fields</h3>
+    <div id="required-fields">
+        {% for field in fields if field != 'entry_type' and field in required_fields[selected_type][0] %}
+            {{ field_input(field) }}
+        {% endfor %}
+    </div>
+    <div style="text-align: left;">
+        <input type="submit" id="submit" name="submit" value="{{ submit_label }}" />
+    </div>
+    <hr />
+    <details>
+        <summary>Other fields</summary>
+        <div id="optional-fields">
+            {% for field in fields if field in required_fields[selected_type][1] %}
+                {{ field_input(field) }}
+            {% endfor %}
+        </div>
+    </details>
+</form>
+
+<script>
+    // Flask/Jinja provides required fields per reference type; JavaScript only moves fields on selection changes.
+    const requiredFields = {{ required_fields|tojson }};
+    const typeSelect = document.getElementById("entry_type");
+    const requiredSection = document.getElementById("required-fields");
+    const optionalSection = document.getElementById("optional-fields");
+
+    typeSelect.addEventListener("change", () => {
+        const requiredForType = requiredFields[typeSelect.value][0];
+
+        document.querySelectorAll("[data-field]").forEach((field) => {
+            const isRequired = requiredForType.includes(field.dataset.field);
+            (isRequired ? requiredSection : optionalSection).appendChild(field);
+            field.querySelector("input, textarea").required = isRequired;
+            field.querySelector("label").textContent =
+                field.querySelector("label").textContent.replace(/\*$/, "") + (isRequired ? "*" : "");
+        });
+    });
+</script>
