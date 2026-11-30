@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %} Search References {% endblock %}
+{% block body %}
+
+<h1>Search results for “{{ search_word }}”</h1>
+
+{% if references %}
+    <ul>
+        {% for reference in references %}
+            <li>
+                <h2>{{ reference.title or reference.key }}</h2>
+                <ul>
+                    {% for attribute, value in reference._dict.items() %}
+                        {% if value %}
+                            <li>{{ attribute }}: {{ value }}</li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No references matched search.</p>
+{% endif %}
+
+<form action="{{ url_for('index') }}" method="get">
+    <button type="submit">Back to references</button>
+</form>
+
+{% endblock %}
