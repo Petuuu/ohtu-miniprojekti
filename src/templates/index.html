@@ -70,15 +70,18 @@
             {{ field_input(field) }}
         {% endfor %}
     </div>
-    <hr />
-    <h3>Other fields</h3>
-    <div id="optional-fields">
-        {% for field in fields if field in required_fields[selected_type][1] %}
-            {{ field_input(field) }}
-        {% endfor %}
+    <div style="text-align: left;">
+        <input type="submit" id="submit" name="submit" value="Add" />
     </div>
-
-    <input type="submit" id="submit" name="submit" value="Add" />
+    <hr />
+    <details>
+        <summary>Other fields</summary>
+        <div id="optional-fields">
+            {% for field in fields if field in required_fields[selected_type][1] %}
+                {{ field_input(field) }}
+            {% endfor %}
+        </div>
+    </details>
 </form>
 
 <script>
