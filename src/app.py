@@ -40,108 +40,35 @@ keys = [
     "zblnumber",
 ]
 
+# Only unconditionally required BibTeX fields are listed here. The app's
+# "key" is always required separately; all other keys remain optional.
+required_bibtex_fields = {
+    "article": ["author", "title", "journal", "year"],
+    "book": ["title", "publisher", "year"],
+    "booklet": ["title"],
+    "conference": ["author", "title", "booktitle", "year"],
+    "inbook": ["title", "publisher", "year"],
+    "incollection": ["author", "title", "booktitle", "publisher", "year"],
+    "inproceedings": ["author", "title", "booktitle", "year"],
+    "manual": ["title"],
+    "mastersthesis": ["author", "title", "school", "year"],
+    "misc": [],
+    "phdthesis": ["author", "title", "school", "year"],
+    "proceedings": ["title", "year"],
+    "techreport": ["author", "title", "institution", "year"],
+    "unpublished": ["author", "title", "note"],
+}
+
 required_fields = {
-    "misc" : (["key"], ["author", "title", "journal", "year", "address", "annote", "booktitle", "chapter", "crossref", "doi",
-         "edition", "editor", "email", "eprint", "howpublished", "institution",
-         "isbn", "issn", "month", "note", "number", "organization", "pages",
-         "publisher", "school", "series", "type", "url", "volume", "zblnumber"]),
-    "article": (
-        ["key", "author", "title", "journal", "year"],
-        ["address", "annote", "booktitle", "chapter", "crossref", "doi",
-         "edition", "editor", "email", "eprint", "howpublished", "institution",
-         "isbn", "issn", "month", "note", "number", "organization", "pages",
-         "publisher", "school", "series", "type", "url", "volume", "zblnumber"],
-    ),
-    "book": (
-        ["key", "title", "publisher", "year"],
-        ["address", "annote", "author", "booktitle", "chapter", "crossref",
-         "doi", "edition", "editor", "email", "eprint", "howpublished",
-         "institution", "isbn", "issn", "journal", "month", "note", "number",
-         "organization", "pages", "school", "series", "type", "url", "volume",
-         "zblnumber"],
-    ),
-    "booklet": (
-        ["key", "title"],
-        ["address", "annote", "author", "booktitle", "chapter", "crossref",
-         "doi", "edition", "editor", "email", "eprint", "howpublished",
-         "institution", "isbn", "issn", "journal", "month", "note", "number",
-         "organization", "pages", "publisher", "school", "series", "type", "url",
-         "volume", "year", "zblnumber"],
-    ),
-    "conference": (
-        ["key", "author", "title", "booktitle", "year"],
-        ["address", "annote", "chapter", "crossref", "doi", "edition", "editor",
-         "email", "eprint", "howpublished", "institution", "isbn", "issn",
-         "journal", "month", "note", "number", "organization", "pages",
-         "publisher", "school", "series", "type", "url", "volume", "zblnumber"],
-    ),
-    "inbook": (
-        ["key", "title", "publisher", "year"],
-        ["address", "annote", "author", "booktitle", "chapter", "crossref",
-         "doi", "edition", "editor", "email", "eprint", "howpublished",
-         "institution", "isbn", "issn", "journal", "month", "note", "number",
-         "organization", "pages", "school", "series", "type", "url", "volume",
-         "zblnumber"],
-    ),
-    "incollection": (
-        ["key", "author", "title", "booktitle", "publisher", "year"],
-        ["address", "annote", "chapter", "crossref", "doi", "edition", "editor",
-         "email", "eprint", "howpublished", "institution", "isbn", "issn",
-         "journal", "month", "note", "number", "organization", "pages", "school",
-         "series", "type", "url", "volume", "zblnumber"],
-    ),
-    "inproceedings": (
-        ["key", "author", "title", "booktitle", "year"],
-        ["address", "annote", "chapter", "crossref", "doi", "edition", "editor",
-         "email", "eprint", "howpublished", "institution", "isbn", "issn",
-         "journal", "month", "note", "number", "organization", "pages",
-         "publisher", "school", "series", "type", "url", "volume", "zblnumber"],
-    ),
-    "manual": (
-        ["key", "title"],
-        ["address", "annote", "author", "booktitle", "chapter", "crossref",
-         "doi", "edition", "editor", "email", "eprint", "howpublished",
-         "institution", "isbn", "issn", "journal", "month", "note", "number",
-         "organization", "pages", "publisher", "school", "series", "type", "url",
-         "volume", "year", "zblnumber"],
-    ),
-    "mastersthesis": (
-        ["key", "author", "title", "school", "year"],
-        ["address", "annote", "booktitle", "chapter", "crossref", "doi",
-         "edition", "editor", "email", "eprint", "howpublished", "institution",
-         "isbn", "issn", "journal", "month", "note", "number", "organization",
-         "pages", "publisher", "series", "type", "url", "volume", "zblnumber"],
-    ),
-    "phdthesis": (
-        ["key", "author", "title", "school", "year"],
-        ["address", "annote", "booktitle", "chapter", "crossref", "doi",
-         "edition", "editor", "email", "eprint", "howpublished", "institution",
-         "isbn", "issn", "journal", "month", "note", "number", "organization",
-         "pages", "publisher", "series", "type", "url", "volume", "zblnumber"],
-    ),
-    "proceedings": (
-        ["key", "title", "year"],
-        ["address", "annote", "author", "booktitle", "chapter", "crossref",
-         "doi", "edition", "editor", "email", "eprint", "howpublished",
-         "institution", "isbn", "issn", "journal", "month", "note", "number",
-         "organization", "pages", "publisher", "school", "series", "type", "url",
-         "volume", "zblnumber"],
-    ),
-    "techreport": (
-        ["key", "author", "title", "institution", "year"],
-        ["address", "annote", "booktitle", "chapter", "crossref", "doi",
-         "edition", "editor", "email", "eprint", "howpublished", "isbn", "issn",
-         "journal", "month", "note", "number", "organization", "pages",
-         "publisher", "school", "series", "type", "url", "volume", "zblnumber"],
-    ),
-    "unpublished": (
-        ["key", "author", "title", "note"],
-        ["address", "annote", "booktitle", "chapter", "crossref", "doi",
-         "edition", "editor", "email", "eprint", "howpublished", "institution",
-         "isbn", "issn", "journal", "month", "number", "organization", "pages",
-         "publisher", "school", "series", "type", "url", "volume", "year",
-         "zblnumber"],
-    ),
+    entry_type: (
+        required,
+        [
+            field
+            for field in keys
+            if field not in ("key", "entry_type") and field not in required
+        ],
+    )
+    for entry_type, required in required_bibtex_fields.items()
 }
 
 

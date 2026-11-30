@@ -11,11 +11,11 @@
     {% if selected_type not in required_fields %}{% set selected_type = 'article' %}{% endif %}
     {% macro field_input(field) %}
         <div data-field="{{ field }}">
-            <label for="{{ field }}">{{ field.replace('_', ' ')|capitalize }}{% if field in required_fields[selected_type][0] %}*{% endif %}</label>
+            <label for="{{ field }}">{{ field.replace('_', ' ')|capitalize }}{% if field == 'key' or field in required_fields[selected_type][0] %}*{% endif %}</label>
             {% if field == 'note' %}
-            <textarea id="{{ field }}" name="{{ field }}" rows="5" cols="33" {% if field in required_fields[selected_type][0] %}required{% endif %}>{{ form_values.get(field, '') or '' }}</textarea>
+            <textarea id="{{ field }}" name="{{ field }}" rows="5" cols="33" {% if field == 'key' or field in required_fields[selected_type][0] %}required{% endif %}>{{ form_values.get(field, '') or '' }}</textarea>
             {% else %}
-            <input type="text" id="{{ field }}" name="{{ field }}" value="{{ form_values.get(field, '') or '' }}" {% if field in required_fields[selected_type][0] %}required{% endif %}>
+            <input type="text" id="{{ field }}" name="{{ field }}" value="{{ form_values.get(field, '') or '' }}" {% if field == 'key' or field in required_fields[selected_type][0] %}required{% endif %}>
             {% endif %}
             <br />
         </div>
@@ -23,7 +23,7 @@
 
     <h3>Required fields</h3>
     <div id="required-fields">
-        {% for field in fields if field != 'entry_type' and field in required_fields[selected_type][0] %}
+        {% for field in fields if field != 'entry_type' and (field == 'key' or field in required_fields[selected_type][0]) %}
             {{ field_input(field) }}
         {% endfor %}
     </div>
@@ -52,7 +52,7 @@
         const requiredForType = requiredFields[typeSelect.value][0];
 
         document.querySelectorAll("[data-field]").forEach((field) => {
-            const isRequired = requiredForType.includes(field.dataset.field);
+            const isRequired = field.dataset.field === "key" || requiredForType.includes(field.dataset.field);
             (isRequired ? requiredSection : optionalSection).appendChild(field);
             field.querySelector("input, textarea").required = isRequired;
             field.querySelector("label").textContent =
