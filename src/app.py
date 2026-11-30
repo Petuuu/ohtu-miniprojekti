@@ -164,7 +164,8 @@ def edit_reference(key):
 
 @app.route("/generate_bibtex", methods=["POST"])
 def generate_bibtex():
-    return render_template("bibtex.html", references=reference_service.get_references())
+    references = bibtex_service.generate(reference_service.get_references())
+    return render_template("bibtex.html", references=references)
 
 
 if __name__ == "__main__":

@@ -11,6 +11,14 @@
     {% endif %}
 {% endwith %}
 
-{{ references }}
+<h1>BibTex document</h1>
+
+<form action="{{ url_for('index') }}" method="get">
+    <button type="submit">Back to references</button>
+</form>
+
+<div class="code">
+<code>{{ references }}</code>
+</div>
 
 {% endblock %}
