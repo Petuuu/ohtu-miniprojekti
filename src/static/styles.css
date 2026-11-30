@@ -1,21 +1,21 @@
 :root {
-    --bg:             #fdf7fa;
-    --surface:        #ffffff;
-    --text:           #1f2933;
-    --muted:          #6b7280;
-    --border:         #e5d4e0;
-    --accent:         #e91e8c;
-    --accent-hover:   #b8176e;
-    --accent-light:   #fce4ec;
-    --danger:         #c92a54;
-    --danger-hover:   #7b2339;
-    --neutral:        #5c5866;
-    --neutral-hover:  #45414d;
-    --radius:         3px;
+    --bg: #fdf7fa;
+    --surface: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7280;
+    --border: #e5d4e0;
+    --accent: #e91e8c;
+    --accent-hover: #b8176e;
+    --accent-light: #fce4ec;
+    --danger: #c92a54;
+    --danger-hover: #7b2339;
+    --neutral: #5c5866;
+    --neutral-hover: #45414d;
+    --radius: 3px;
 }
 
-* { 
-    box-sizing: border-box; 
+* {
+    box-sizing: border-box;
 }
 
 body {
@@ -43,6 +43,15 @@ h2 {
 h3 {
     margin: 0 0 .35rem;
     font-size: 1rem;
+    font-weight: 600;
+}
+
+form h3 {
+    margin: 0;
+    font-size: .8rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 
 .flash {
@@ -62,6 +71,7 @@ h3 {
     padding: 1rem 0;
     border-bottom: 1px solid var(--border);
 }
+
 .reference:last-child {
     border-bottom: none;
 }
@@ -72,34 +82,58 @@ h3 {
     gap: .15rem .75rem;
     margin: 0;
 }
+
 .reference dt {
     font-weight: 600;
     color: var(--muted);
 }
+
 .reference dd {
     margin: 0;
 }
 
-.actions { 
+.actions {
     display: flex;
     gap: .4rem;
     margin-top: .75rem;
 }
-.actions form { 
-    margin: 0; 
+
+.actions form {
+    margin: 0;
 }
 
-.reference-form {
+.content > form {
     display: flex;
     flex-direction: column;
-    gap: .6rem;
-    max-width: 420px;
+    gap: .85rem;
+    padding: 0 .75rem;
 }
 
-.field {
+.content > form > button,
+#submit {
+    align-self: flex-start;
+}
+
+.field,
+[data-field] {
     display: flex;
     flex-direction: column;
     gap: .2rem;
+}
+
+[data-field] br {
+    display: none;
+}
+
+#required-fields,
+#optional-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem 1rem;
+}
+
+[data-field="note"] {
+    grid-column: 1 / -1;
 }
 
 label {
@@ -134,8 +168,9 @@ textarea {
 
 button,
 input[type="submit"] {
-    padding: .4rem .85rem;
+    padding: .3rem .7rem;
     font: inherit;
+    font-size: .8rem;
     font-weight: 500;
     color: #fff;
     background: var(--accent);
@@ -143,29 +178,46 @@ input[type="submit"] {
     border-radius: var(--radius);
     cursor: pointer;
 }
+
 button:hover,
 input[type="submit"]:hover {
     background: var(--accent-hover);
 }
 
-.reference-form input[type="submit"] {
-    align-self: flex-start;
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 0;
 }
 
-.actions button {
-    padding: .3rem .7rem;
+summary {
+    cursor: pointer;
+    padding: .2rem 0;
     font-size: .8rem;
-}
-button[data-testid^="edit-"] { 
-    background: var(--neutral); 
-}
-button[data-testid^="edit-"]:hover { 
-    background: var(--neutral-hover); 
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 
-button[data-testid^="delete-"] { 
-    background: var(--danger); 
+summary:hover {
+    color: var(--text);
 }
-button[data-testid^="delete-"]:hover { 
-    background: var(--danger-hover); 
+
+details[open] summary {
+    margin-bottom: .5rem;
+}
+
+button[data-testid^="edit-"] {
+    background: var(--neutral);
+}
+button[data-testid^="edit-"]:hover {
+    background: var(--neutral-hover);
+}
+
+button[data-testid^="delete-"] {
+    background: var(--danger);
+}
+button[data-testid^="delete-"]:hover {
+    background: var(--danger-hover);
 }
