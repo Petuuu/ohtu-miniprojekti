@@ -1,11 +1,16 @@
 <form action="{{ form_action }}" method="post">
-    <label for="entry_type">Type*</label>
-    <select id="entry_type" name="entry_type" required>
-        {% for entry_type in required_fields %}
-        <option value="{{ entry_type }}" {% if form_values.get('entry_type', 'article') == entry_type %}selected{% endif %}>{{ entry_type|capitalize }}</option>
-        {% endfor %}
-    </select>
-    <br />
+    <div class="field">
+        <label for="entry_type">Type*</label>
+        <select id="entry_type" name="entry_type" required>
+            {% for entry_type in required_fields %}
+                <option value="{{ entry_type }}" 
+                    {% if form_values.get('entry_type', 'article') == entry_type %}
+                    selected
+                    {% endif %}>{{ entry_type|capitalize }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
 
     {% set selected_type = form_values.get('entry_type', 'article') %}
     {% if selected_type not in required_fields %}{% set selected_type = 'article' %}{% endif %}
