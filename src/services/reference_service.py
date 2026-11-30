@@ -16,6 +16,9 @@ class ReferenceService:
     def get_references(self):
         return self._repository.get_references()
 
+    def search_references(self, search_word):
+        return self._repository.search_references(search_word)
+
     def remove_reference(self, key):
         self._repository.remove_reference(key)
 

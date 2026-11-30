@@ -84,6 +84,15 @@ def index():
     )
 
 
+@app.route("/search", methods=["POST"])
+def search_references():
+    search_word = request.form.get("search", "").strip()
+    references = reference_service.search_references(search_word)
+    return render_template(
+        "search.html", references=references, search_word=search_word
+    )
+
+
 @app.route("/add_reference", methods=["POST"])
 def add_reference():
     args = {}
