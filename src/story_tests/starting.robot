@@ -26,6 +26,18 @@ After deleting a reference it disappears from the main page
     ${body}=  Get Text  body
     Should Not Contain  ${body}  Delete Me
 
+After switching reference type in dropdown the field changes according to it
+    Select Options By    id=entry_type    value    misc
+    ${fields}=  Get Text  id=required-fields
+    Should Contain  ${fields}  Key
+    Should Not Contain  ${fields}  Author
+
+    Select Options By    id=entry_type    value    article
+    ${fields}=  Get Text  id=required-fields
+    Should Contain  ${fields}  Key
+    Should Contain  ${fields}  Author
+    Should Not Contain  ${fields}  Chapter
+
 *** Keywords ***
 Add Reference
     [Arguments]    ${key}    ${title}
