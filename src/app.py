@@ -148,7 +148,13 @@ required_fields = {
 @app.route("/")
 def index():
     references = reference_service.get_references()
-    return render_template("index.html", references=references, form_values={}, required_fields=required_fields)
+    return render_template(
+        "index.html",
+        references=references,
+        form_values={},
+        required_fields=required_fields,
+        fields=keys,
+    )
 
 
 @app.route("/add_reference", methods=["POST"])
@@ -159,13 +165,25 @@ def add_reference():
     if reference_service.find_by_key(args["key"]):
         flash("key was already taken")
         references = reference_service.get_references()
-        return render_template("index.html", references=references, form_values=args, required_fields = required_fields)
+        return render_template(
+            "index.html",
+            references=references,
+            form_values=args,
+            required_fields=required_fields,
+            fields=keys,
+        )
     try:
         reference_service.create_reference(args)
     except ValueError as e:
         flash(e)
         references = reference_service.get_references()
-        return render_template("index.html", references=references, form_values=args, required_fields = required_fields)
+        return render_template(
+            "index.html",
+            references=references,
+            form_values=args,
+            required_fields=required_fields,
+            fields=keys,
+        )
 
     return redirect("/")
 
