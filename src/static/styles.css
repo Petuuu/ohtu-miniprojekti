@@ -114,6 +114,20 @@ form h3 {
     align-self: flex-start;
 }
 
+.content > form.search {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .5rem;
+}
+
+.content > form.search label {
+    grid-column: 1 / -1;
+}
+
+.content > form.search button {
+    align-self: stretch;
+}
+
 .field,
 [data-field] {
     display: flex;
@@ -143,6 +157,7 @@ label {
 }
 
 input[type="text"],
+input[type="search"],
 select,
 textarea {
     padding: .35rem .5rem;
@@ -154,6 +169,7 @@ textarea {
 }
 
 input[type="text"]:focus,
+input[type="search"]:focus,
 select:focus,
 textarea:focus {
     outline: none;
