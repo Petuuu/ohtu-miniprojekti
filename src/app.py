@@ -40,11 +40,115 @@ keys = [
     "zblnumber",
 ]
 
+required_fields = {
+    "misc" : (["key"], ["author", "title", "journal", "year", "address", "annote", "booktitle", "chapter", "crossref", "doi",
+         "edition", "editor", "email", "eprint", "howpublished", "institution",
+         "isbn", "issn", "month", "note", "number", "organization", "pages",
+         "publisher", "school", "series", "type", "url", "volume", "zblnumber"]),
+    "article": (
+        ["key", "author", "title", "journal", "year"],
+        ["address", "annote", "booktitle", "chapter", "crossref", "doi",
+         "edition", "editor", "email", "eprint", "howpublished", "institution",
+         "isbn", "issn", "month", "note", "number", "organization", "pages",
+         "publisher", "school", "series", "type", "url", "volume", "zblnumber"],
+    ),
+    "book": (
+        ["key", "title", "publisher", "year"],
+        ["address", "annote", "author", "booktitle", "chapter", "crossref",
+         "doi", "edition", "editor", "email", "eprint", "howpublished",
+         "institution", "isbn", "issn", "journal", "month", "note", "number",
+         "organization", "pages", "school", "series", "type", "url", "volume",
+         "zblnumber"],
+    ),
+    "booklet": (
+        ["key", "title"],
+        ["address", "annote", "author", "booktitle", "chapter", "crossref",
+         "doi", "edition", "editor", "email", "eprint", "howpublished",
+         "institution", "isbn", "issn", "journal", "month", "note", "number",
+         "organization", "pages", "publisher", "school", "series", "type", "url",
+         "volume", "year", "zblnumber"],
+    ),
+    "conference": (
+        ["key", "author", "title", "booktitle", "year"],
+        ["address", "annote", "chapter", "crossref", "doi", "edition", "editor",
+         "email", "eprint", "howpublished", "institution", "isbn", "issn",
+         "journal", "month", "note", "number", "organization", "pages",
+         "publisher", "school", "series", "type", "url", "volume", "zblnumber"],
+    ),
+    "inbook": (
+        ["key", "title", "publisher", "year"],
+        ["address", "annote", "author", "booktitle", "chapter", "crossref",
+         "doi", "edition", "editor", "email", "eprint", "howpublished",
+         "institution", "isbn", "issn", "journal", "month", "note", "number",
+         "organization", "pages", "school", "series", "type", "url", "volume",
+         "zblnumber"],
+    ),
+    "incollection": (
+        ["key", "author", "title", "booktitle", "publisher", "year"],
+        ["address", "annote", "chapter", "crossref", "doi", "edition", "editor",
+         "email", "eprint", "howpublished", "institution", "isbn", "issn",
+         "journal", "month", "note", "number", "organization", "pages", "school",
+         "series", "type", "url", "volume", "zblnumber"],
+    ),
+    "inproceedings": (
+        ["key", "author", "title", "booktitle", "year"],
+        ["address", "annote", "chapter", "crossref", "doi", "edition", "editor",
+         "email", "eprint", "howpublished", "institution", "isbn", "issn",
+         "journal", "month", "note", "number", "organization", "pages",
+         "publisher", "school", "series", "type", "url", "volume", "zblnumber"],
+    ),
+    "manual": (
+        ["key", "title"],
+        ["address", "annote", "author", "booktitle", "chapter", "crossref",
+         "doi", "edition", "editor", "email", "eprint", "howpublished",
+         "institution", "isbn", "issn", "journal", "month", "note", "number",
+         "organization", "pages", "publisher", "school", "series", "type", "url",
+         "volume", "year", "zblnumber"],
+    ),
+    "mastersthesis": (
+        ["key", "author", "title", "school", "year"],
+        ["address", "annote", "booktitle", "chapter", "crossref", "doi",
+         "edition", "editor", "email", "eprint", "howpublished", "institution",
+         "isbn", "issn", "journal", "month", "note", "number", "organization",
+         "pages", "publisher", "series", "type", "url", "volume", "zblnumber"],
+    ),
+    "phdthesis": (
+        ["key", "author", "title", "school", "year"],
+        ["address", "annote", "booktitle", "chapter", "crossref", "doi",
+         "edition", "editor", "email", "eprint", "howpublished", "institution",
+         "isbn", "issn", "journal", "month", "note", "number", "organization",
+         "pages", "publisher", "series", "type", "url", "volume", "zblnumber"],
+    ),
+    "proceedings": (
+        ["key", "title", "year"],
+        ["address", "annote", "author", "booktitle", "chapter", "crossref",
+         "doi", "edition", "editor", "email", "eprint", "howpublished",
+         "institution", "isbn", "issn", "journal", "month", "note", "number",
+         "organization", "pages", "publisher", "school", "series", "type", "url",
+         "volume", "zblnumber"],
+    ),
+    "techreport": (
+        ["key", "author", "title", "institution", "year"],
+        ["address", "annote", "booktitle", "chapter", "crossref", "doi",
+         "edition", "editor", "email", "eprint", "howpublished", "isbn", "issn",
+         "journal", "month", "note", "number", "organization", "pages",
+         "publisher", "school", "series", "type", "url", "volume", "zblnumber"],
+    ),
+    "unpublished": (
+        ["key", "author", "title", "note"],
+        ["address", "annote", "booktitle", "chapter", "crossref", "doi",
+         "edition", "editor", "email", "eprint", "howpublished", "institution",
+         "isbn", "issn", "journal", "month", "number", "organization", "pages",
+         "publisher", "school", "series", "type", "url", "volume", "year",
+         "zblnumber"],
+    ),
+}
+
 
 @app.route("/")
 def index():
     references = reference_service.get_references()
-    return render_template("index.html", references=references, form_values={})
+    return render_template("index.html", references=references, form_values={}, required_fields=required_fields)
 
 
 @app.route("/add_reference", methods=["POST"])
@@ -55,13 +159,13 @@ def add_reference():
     if reference_service.find_by_key(args["key"]):
         flash("key was already taken")
         references = reference_service.get_references()
-        return render_template("index.html", references=references, form_values=args)
+        return render_template("index.html", references=references, form_values=args, required_fields = required_fields)
     try:
         reference_service.create_reference(args)
     except ValueError as e:
         flash(e)
         references = reference_service.get_references()
-        return render_template("index.html", references=references, form_values=args)
+        return render_template("index.html", references=references, form_values=args, required_fields = required_fields)
 
     return redirect("/")
 
