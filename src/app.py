@@ -175,7 +175,7 @@ def add_reference():
     try:
         reference_service.create_reference(args)
     except ValueError as e:
-        flash(e)
+        flash(str(e))
         references = reference_service.get_references()
         return render_template(
             "index.html",
