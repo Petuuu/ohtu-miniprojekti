@@ -14,12 +14,14 @@ After starting main page loads normally
     Get Title  ==  Reference Manager
 
 After adding a reference it shows on the main page
+    [Teardown]  Remove References  woke
     Add Reference
     ...    key=woke
     ...    title=KRHK: Johtamisen haasteet modernissa yhteiskunnassa
     Get Text  body  *=  Kapteeni
     
 After deleting a reference it disappears from the main page
+    [Teardown]  Remove References  delete_this
     Add Reference  key=delete_this  title=Delete Me
     Handle Future Dialogs  action=accept
     Click  css=[data-testid="delete-delete_this"]
