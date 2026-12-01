@@ -8,7 +8,12 @@ class BibTexService:
             bibtex_code += f"@{ref.entry_type}{{{ref.key},\n"
             for attribute, value in ref.dict.items():
                 if value and attribute not in ("key", "entry_type"):
-                    bibtex_code += f"\t{attribute} = {{{self._format(value)}}},\n"
+                    if attribute == "url":
+                        formatted = value
+                    else:
+                        formatted = self._format(value)
+
+                    bibtex_code += f"\t{attribute} = {{{formatted}}},\n"
             bibtex_code += "}\n\n"
         return bibtex_code
 
