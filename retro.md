@@ -41,3 +41,29 @@ Konkreettiset parannuksenkohteet:
 - Github poistaa mergatut branchit
 - Pull request viimeistään user storyn valmistuttua
 - Varmistetaan, että pystytään lopettamaan työt ajallaan
+
+
+## Sprintti 3
+
+Edellisen viikon parannuksenkohteet:
+- [X] Github poistaa mergatut branchit
+- [X] Pull request viimeistään user storyn valmistuttua
+- [X] Varmistetaan, että pystytään lopettamaan työt ajallaan
+
+Ilahdutti:
+- Järkyttävän tehokkaasti edistyttiin
+- Branchien automaattinen poistuminen sai repon tuntumaan siistiltä
+- User storyt olivat sen verran erillään, että kukin sai tehtyä omat hommansa ilman lukuisia merge conflicteja
+- OKD-klusteri päivitty tällä kertaa puolestaan nopeasti
+
+Harmitti:
+- Jouduttiin käyttämään JavaScriptiä
+- Loppua kohden alkoi tulla hieman nälkä
+
+Suututti:
+- CI-putki epäonnistui selaimen asennuksen kohdalla ilman erityistä syytä
+
+Konkreettiset parannuksenkohteet:
+- Pyritään rebaseamaan ennen Pull Requestien tekoa välttääkseen merge conflicteja
+- Lukemattomat Discord-viestit tarkistetaan vähintään kerran päivässä omasta toimesta tai ilmoitusten kautta 
+- Omien nälkätarpeiden mukaan itse varmistaa, että saa helposti jotain pientä naposteltavaa tapaamisen aikana
