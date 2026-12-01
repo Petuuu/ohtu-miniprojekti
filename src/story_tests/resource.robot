@@ -18,3 +18,14 @@ Open And Configure Browser
     END
     New Context
     New Page  about:blank
+
+Remove References
+    [Arguments]  @{keys}
+    Go To  ${HOME_URL}
+    FOR  ${key}  IN  @{keys}
+        ${count}=  Get Element Count  css=[data-testid="delete-${key}"]
+        IF  ${count} > 0
+            Handle Future Dialogs  action=accept
+            Click  css=[data-testid="delete-${key}"]
+        END
+    END

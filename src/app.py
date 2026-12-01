@@ -3,6 +3,7 @@
 from flask import flash, redirect, render_template, request
 
 from config import app
+from services.bibtex_service import bibtex_service
 from services.reference_service import reference_service
 
 keys = [
@@ -173,8 +174,14 @@ def edit_reference(key):
                 fields=keys,
             )
 
-
     return redirect("/")
+
+
+@app.route("/generate_bibtex", methods=["POST"])
+def generate_bibtex():
+    references = bibtex_service.generate(reference_service.get_references())
+    return render_template("bibtex.html", references=references)
+
 
 if __name__ == "__main__":
     app.run(port=5001, host="0.0.0.0", debug=True)
