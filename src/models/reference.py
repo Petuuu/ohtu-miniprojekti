@@ -43,7 +43,7 @@ class Reference:
     def __post_init__(self):
         if not self.entry_type:
             self.entry_type = "article"
-        self._dict = {
+        self.dict = {
             "key": self.key,
             "entry_type": self.entry_type,
             "address": self.address,
@@ -79,7 +79,7 @@ class Reference:
         }
 
     def __iter__(self):
-        return iter(self._dict)
+        return iter(self.dict)
 
     def __getitem__(self, key):
-        return self._dict[key]
+        return self.dict[key]

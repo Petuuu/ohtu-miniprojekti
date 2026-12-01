@@ -1,5 +1,11 @@
 [MESSAGES CONTROL]
-disable=missing-class-docstring,missing-function-docstring,unused-import,unspecified-encoding,redundant-unittest-assert
+disable=
+    missing-class-docstring,
+    missing-function-docstring,
+    unused-import,
+    unspecified-encoding,
+    redundant-unittest-assert
 
 [DESIGN]
 max-attributes=33
+min-public-methods=1

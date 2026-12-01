@@ -9,7 +9,7 @@ Front page offers reference search
     Get Text  body  *=  Search by key or title
 
 Search results exclude unrelated references
-    [Teardown]  Remove Search Test References
+    [Teardown]  Remove References  robot_story_search_match  robot_story_search_unrelated
     Add Reference  key=robot_story_search_match  title=RobotSearchMatchReference
     Add Reference  key=robot_story_search_unrelated  title=UnrelatedRobotReference
     Fill Text  [name=search]  RobotSearchMatchReference
@@ -30,16 +30,6 @@ Add Reference
     Fill Field    key      ${key}
     Fill Field    title    ${title}
     Click  id=submit
-
-Remove Search Test References
-    Go To  ${HOME_URL}
-    FOR  ${key}  IN  robot_story_search_match  robot_story_search_unrelated
-        ${count}=  Get Element Count  css=[data-testid="delete-${key}"]
-        IF  ${count} > 0
-            Handle Future Dialogs  action=accept
-            Click  css=[data-testid="delete-${key}"]
-        END
-    END
 
 Fill Field
     [Arguments]  ${field_name}  ${field_text}
