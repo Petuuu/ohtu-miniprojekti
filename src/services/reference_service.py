@@ -32,7 +32,7 @@ class ReferenceService:
                     try:
                         year = int(value)
                     except Exception as e:
-                        raise ValueError("year must be integer")
+                        raise ValueError("year must be integer") from e
 
                     if year > datetime.now().year or int(value) < 0:
                         raise ValueError("year must not be negative or in the future")

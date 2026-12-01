@@ -22,10 +22,9 @@ class BibTexService:
             return value
 
         chars = ("%", "&", "_", "#")
-        newi = value
         for c in chars:
-            newi = newi.replace(c, "\\" + c)
-        return newi
+            value = value.replace(c, "\\" + c)
+        return value
 
 
 bibtex_service = BibTexService()
