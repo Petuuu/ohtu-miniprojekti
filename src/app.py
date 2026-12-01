@@ -140,6 +140,7 @@ def edit_reference(key):
         return render_template(
             "edit.html",
             reference=reference,
+            form_values=reference.dict,
             required_fields=required_fields,
             fields=keys,
         )
@@ -149,14 +150,28 @@ def edit_reference(key):
             args[_key] = request.form.get(_key)
         if args["key"] != key and reference_service.find_by_key(args["key"]):
             flash("key was already taken")
-            return redirect(f"/{key}/edit")
+            reference = reference_service.find_by_key(key)
+            return render_template(
+                "edit.html",
+                reference=reference,
+                form_values=args,
+                required_fields=required_fields,
+                fields=keys,
+            )
         try:
             reference_service.validate(args)
             reference_service.remove_reference(key)
             reference_service.create_reference(args)
         except ValueError as e:
             flash(str(e))
-            return redirect(f"/{key}/edit")
+            reference = reference_service.find_by_key(key)
+            return render_template(
+                "edit.html",
+                reference=reference,
+                form_values=args,
+                required_fields=required_fields,
+                fields=keys,
+            )
 
 
     return redirect("/")
