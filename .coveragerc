@@ -1,0 +1,7 @@
+[run]
+source =
+    src/models
+    src/repositories
+    src/services
+omit =
+    */__init__.py
