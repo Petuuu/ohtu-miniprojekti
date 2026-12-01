@@ -5,10 +5,10 @@ class BibTexService:
     def generate(self, references):
         bibtex_code = ""
         for ref in references:
-            bibtex_code += f"@{ref.entry_type}{"{"}{ref.key},\n"
+            bibtex_code += f"@{ref.entry_type}{{{ref.key},\n"
             for attribute, value in ref.dict.items():
                 if value and attribute not in ("key", "entry_type"):
-                    bibtex_code += f"\t{attribute}: {"{"}{value}{"}"},\n"
+                    bibtex_code += f"\t{attribute} = {{{value}}},\n"
             bibtex_code += "}\n\n"
         return bibtex_code
 

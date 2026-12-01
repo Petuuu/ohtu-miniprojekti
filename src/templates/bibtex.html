@@ -6,12 +6,12 @@
 {% with messages = get_flashed_messages() %}
     {% if messages %}
         {% for message in messages %}
-            <p>{{ message }}</p>
+            <div class="flash">{{ message }}</div>
         {% endfor %}
     {% endif %}
 {% endwith %}
 
-<h1>BibTex document</h1>
+<h2>BibTex document</h2>
 
 <form action="{{ url_for('index') }}" method="get">
     <button type="submit">Back to references</button>
