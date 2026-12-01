@@ -3,6 +3,7 @@
 from flask import flash, redirect, render_template, request
 
 from config import app
+from services.bibtex_service import bibtex_service
 from services.reference_service import reference_service
 
 keys = [
@@ -40,11 +41,57 @@ keys = [
     "zblnumber",
 ]
 
+# Only unconditionally required BibTeX fields are listed here. The app's
+# "key" is always required separately; all other keys remain optional.
+required_bibtex_fields = {
+    "article": ["author", "title", "journal", "year"],
+    "book": ["title", "publisher", "year"],
+    "booklet": ["title"],
+    "conference": ["author", "title", "booktitle", "year"],
+    "inbook": ["title", "publisher", "year"],
+    "incollection": ["author", "title", "booktitle", "publisher", "year"],
+    "inproceedings": ["author", "title", "booktitle", "year"],
+    "manual": ["title"],
+    "mastersthesis": ["author", "title", "school", "year"],
+    "misc": [],
+    "phdthesis": ["author", "title", "school", "year"],
+    "proceedings": ["title", "year"],
+    "techreport": ["author", "title", "institution", "year"],
+    "unpublished": ["author", "title", "note"],
+}
+
+required_fields = {
+    entry_type: (
+        required,
+        [
+            field
+            for field in keys
+            if field not in ("key", "entry_type") and field not in required
+        ],
+    )
+    for entry_type, required in required_bibtex_fields.items()
+}
+
 
 @app.route("/")
 def index():
     references = reference_service.get_references()
-    return render_template("index.html", references=references, form_values={})
+    return render_template(
+        "index.html",
+        references=references,
+        form_values={},
+        required_fields=required_fields,
+        fields=keys,
+    )
+
+
+@app.route("/search", methods=["POST"])
+def search_references():
+    search_word = request.form.get("search", "").strip()
+    references = reference_service.search_references(search_word)
+    return render_template(
+        "search.html", references=references, search_word=search_word
+    )
 
 
 @app.route("/add_reference", methods=["POST"])
@@ -55,13 +102,25 @@ def add_reference():
     if reference_service.find_by_key(args["key"]):
         flash("key was already taken")
         references = reference_service.get_references()
-        return render_template("index.html", references=references, form_values=args)
+        return render_template(
+            "index.html",
+            references=references,
+            form_values=args,
+            required_fields=required_fields,
+            fields=keys,
+        )
     try:
         reference_service.create_reference(args)
     except ValueError as e:
-        flash(e)
+        flash(str(e))
         references = reference_service.get_references()
-        return render_template("index.html", references=references, form_values=args)
+        return render_template(
+            "index.html",
+            references=references,
+            form_values=args,
+            required_fields=required_fields,
+            fields=keys,
+        )
 
     return redirect("/")
 
@@ -79,24 +138,50 @@ def remove_reference(key):
 def edit_reference(key):
     if request.method == "GET":
         reference = reference_service.find_by_key(key)
-        return render_template("edit.html", reference=reference)
+        return render_template(
+            "edit.html",
+            reference=reference,
+            form_values=reference.dict,
+            required_fields=required_fields,
+            fields=keys,
+        )
     if request.method == "POST":
         args = {}
         for _key in keys:
             args[_key] = request.form.get(_key)
         if args["key"] != key and reference_service.find_by_key(args["key"]):
             flash("key was already taken")
-            return redirect(f"/{key}/edit")
+            reference = reference_service.find_by_key(key)
+            return render_template(
+                "edit.html",
+                reference=reference,
+                form_values=args,
+                required_fields=required_fields,
+                fields=keys,
+            )
         try:
             reference_service.validate(args)
             reference_service.remove_reference(key)
             reference_service.create_reference(args)
         except ValueError as e:
             flash(str(e))
-            return redirect(f"/{key}/edit")
-
+            reference = reference_service.find_by_key(key)
+            return render_template(
+                "edit.html",
+                reference=reference,
+                form_values=args,
+                required_fields=required_fields,
+                fields=keys,
+            )
 
     return redirect("/")
+
+
+@app.route("/generate_bibtex", methods=["POST"])
+def generate_bibtex():
+    references = bibtex_service.generate(reference_service.get_references())
+    return render_template("bibtex.html", references=references)
+
 
 if __name__ == "__main__":
     app.run(port=5001, host="0.0.0.0", debug=True)

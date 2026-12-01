@@ -14,17 +14,31 @@ After starting main page loads normally
     Get Title  ==  Reference Manager
 
 After adding a reference it shows on the main page
+    [Teardown]  Remove References  woke
     Add Reference
     ...    key=woke
     ...    title=KRHK: Johtamisen haasteet modernissa yhteiskunnassa
     Get Text  body  *=  Kapteeni
     
 After deleting a reference it disappears from the main page
+    [Teardown]  Remove References  delete_this
     Add Reference  key=delete_this  title=Delete Me
     Handle Future Dialogs  action=accept
     Click  css=[data-testid="delete-delete_this"]
     ${body}=  Get Text  body
     Should Not Contain  ${body}  Delete Me
+
+After switching reference type in dropdown the field changes according to it
+    Select Options By    id=entry_type    value    misc
+    ${fields}=  Get Text  id=required-fields
+    Should Contain  ${fields}  Key
+    Should Not Contain  ${fields}  Author
+
+    Select Options By    id=entry_type    value    article
+    ${fields}=  Get Text  id=required-fields
+    Should Contain  ${fields}  Key
+    Should Contain  ${fields}  Author
+    Should Not Contain  ${fields}  Chapter
 
 *** Keywords ***
 Add Reference

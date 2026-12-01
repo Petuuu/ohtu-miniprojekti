@@ -69,6 +69,45 @@ class TestReferenceRepository(unittest.TestCase):
         self.assertEqual(references[0]. key, "martin2008")
         self.assertEqual(references[0].title, "Clean Code")
 
+    def test_search_references_matches_key_or_title_case_insensitively(self):
+        rows = []
+        for values in (
+            {
+                "key": "CleanCode2008",
+                "entry_type": "book",
+                "title": "A Guide",
+            },
+            {
+                "key": "martin2008",
+                "entry_type": "book",
+                "title": "Clean Code",
+            },
+        ):
+            row = Mock()
+            row._asdict.return_value = values
+            rows.append(row)
+        self.mock_session.execute.return_value.all.return_value = rows
+
+        references = self.repository.search_references("clean")
+
+        self.assertEqual([reference.key for reference in references], [
+            "CleanCode2008",
+            "martin2008",
+        ])
+        statement = self.mock_session.execute.call_args.args[0]
+        self.assertIn(" OR ", str(statement))
+        self.assertEqual(
+            list(statement.compile().params.values()), ["%clean%", "%clean%"]
+        )
+
+    def test_search_references_returns_empty_when_no_matches(self):
+        self.mock_session.execute.return_value.all.return_value = []
+
+        references = self.repository.search_references("missing")
+
+        self.assertEqual(references, [])
+        self.mock_session.execute.assert_called_once()
+
     def test_find_by_key_returns_reference_when_found(self):
         mock_row = Mock()
         mock_row._asdict.return_value = {

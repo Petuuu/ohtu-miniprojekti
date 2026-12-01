@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %} Reference Manager {% endblock %}
+{% block body %}
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<h2>BibTex document</h2>
+
+<form action="{{ url_for('index') }}" method="get">
+    <button type="submit">Back to references</button>
+</form>
+
+<div class="code">
+<code>{{ references }}</code>
+</div>
+
+{% endblock %}

@@ -16,6 +16,9 @@ class ReferenceService:
     def get_references(self):
         return self._repository.get_references()
 
+    def search_references(self, search_word):
+        return self._repository.search_references(search_word)
+
     def remove_reference(self, key):
         self._repository.remove_reference(key)
 
@@ -28,11 +31,23 @@ class ReferenceService:
                 if key == "year":
                     try:
                         year = int(value)
-                    except Exception as exc:
-                        raise ValueError("year must be integer") from exc
+                    except Exception as e:
+                        raise ValueError("year must be integer") from e
 
                     if year > datetime.now().year or int(value) < 0:
                         raise ValueError("year must not be negative or in the future")
+
+                if key == "key":
+                    try:
+                        int(value)
+                    except TypeError, ValueError:
+                        pass
+                    else:
+                        raise ValueError("key must not be an integer")
+
+                    for c in ("#", "%"):
+                        if c in value:
+                            raise ValueError(f"key must not include character '{c}'")
 
                 if len(value) > 1000:
                     raise ValueError(f"{key} is too long (max 1000)")
