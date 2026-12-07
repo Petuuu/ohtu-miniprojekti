@@ -24,7 +24,7 @@
 {% set submit_label = 'Add' %}
 {% include "_reference_form.html" with context %}
 
-<div style="display: flex; justify-content: space-between;">
+<div class="references-header">
     <h2>References</h2>
     {% if references %}
         <form action="{{ url_for('generate_bibtex') }}" method="post">
