@@ -11,6 +11,12 @@
     {% endif %}
 {% endwith %}
 
+<h2>Add a reference</h2>
+
+{% set form_action = url_for('add_reference') %}
+{% set submit_label = 'Add' %}
+{% include "_reference_form.html" with context %}
+
 <h2>Search references</h2>
 <form action="{{ url_for('search_references') }}" method="post" class="search">
     <label for="search">Search by key or title</label>
@@ -18,13 +24,7 @@
     <button type="submit" class="search">Search</button>
 </form>
 
-<h2>Add a reference</h2>
-
-{% set form_action = url_for('add_reference') %}
-{% set submit_label = 'Add' %}
-{% include "_reference_form.html" with context %}
-
-<div style="display: flex; justify-content: space-between;">
+<div class="references-header">
     <h2>References</h2>
     {% if references %}
         <form action="{{ url_for('generate_bibtex') }}" method="post">
@@ -38,10 +38,10 @@
     <div class="references">
         {% for reference in references %}
             <article class="reference">
-                <h3>{{ reference.title }}</h3>
+                <h3>@{{ reference.entry_type }}: {{ reference.title }}</h3>
                 <dl>
                     {% for attribute, value in reference.dict.items() %}
-                        {% if value %}
+                        {% if value and attribute not in ('entry_type', 'title') %}
                             <dt>{{ attribute }}</dt>
                             <dd>{{ value }}</dd>
                         {% endif %}
