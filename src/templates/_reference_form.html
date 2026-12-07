@@ -37,9 +37,17 @@
     </div>
     <hr />
     <details>
-        <summary>Other fields</summary>
+        <summary>Optional fields</summary>
         <div id="optional-fields">
             {% for field in fields if field in required_fields[selected_type][1] %}
+                {{ field_input(field) }}
+            {% endfor %}
+        </div>
+    </details>
+    <details>
+        <summary>Other fields</summary>
+        <div id="other-fields">
+            {% for field in fields if field in required_fields[selected_type][2] %}
                 {{ field_input(field) }}
             {% endfor %}
         </div>
@@ -52,13 +60,21 @@
     const typeSelect = document.getElementById("entry_type");
     const requiredSection = document.getElementById("required-fields");
     const optionalSection = document.getElementById("optional-fields");
+    const otherSection = document.getElementById("other-fields");
 
     typeSelect.addEventListener("change", () => {
         const requiredForType = requiredFields[typeSelect.value][0];
+        const optionalForType = requiredFields[typeSelect.value][1];
 
         document.querySelectorAll("[data-field]").forEach((field) => {
             const isRequired = field.dataset.field === "key" || requiredForType.includes(field.dataset.field);
-            (isRequired ? requiredSection : optionalSection).appendChild(field);
+            const isOptional = optionalForType.includes(field.dataset.field);
+            const target = isRequired
+                ? requiredSection
+                : isOptional
+                  ? optionalSection
+                  : otherSection;
+            target.appendChild(field);
             field.querySelector("input, textarea").required = isRequired;
             field.querySelector("label").textContent =
                 field.querySelector("label").textContent.replace(/\*$/, "") + (isRequired ? "*" : "");
