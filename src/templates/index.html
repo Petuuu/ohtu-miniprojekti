@@ -32,8 +32,10 @@
                 <input type="checkbox" id="select-all" name="select-all" />
                 Select all
             </label>
-            <form id="delete-selected-form" action="{{ url_for('delete_selected') }}" method="post">
-                <button type="submit">Delete selected</button>
+            <form id="delete-selected-form" action="{{ url_for('delete_selected') }}"
+                onsubmit="return confirmSelectedDeletion()"
+                method="post">
+                <button type="submit" id="delete-selected-button" disabled>Delete selected</button>
             </form>
             <form action="{{ url_for('generate_bibtex') }}" method="post">
                 <button type="submit">Generate BibTeX</button>
@@ -75,11 +77,33 @@
     <script>
         const selectAll = document.getElementById("select-all");
         const referenceCheckboxes = document.querySelectorAll(".references .reference input[type='checkbox']");
+        const deleteSelectedButton = document.getElementById("delete-selected-button");
+
+        function updateDeleteSelectedButton() {
+            const checkedCount = document.querySelectorAll(
+                ".references .reference input[type='checkbox']:checked"
+            ).length;
+            deleteSelectedButton.disabled = checkedCount === 0;
+        }
+
+        function confirmSelectedDeletion() {
+            const checkedCount = document.querySelectorAll(
+                ".references .reference input[type='checkbox']:checked"
+            ).length;
+
+            if (checkedCount === 0) {
+                return false;
+            }
+
+            const label = checkedCount === 1 ? "reference" : "references";
+            return confirm(`Are you sure you want to delete ${checkedCount} selected ${label}?`);
+        }
 
         selectAll.addEventListener("change", () => {
             referenceCheckboxes.forEach((checkbox) => {
                 checkbox.checked = selectAll.checked;
             });
+            updateDeleteSelectedButton();
         });
 
         referenceCheckboxes.forEach((checkbox) => {
@@ -89,8 +113,11 @@
                 ).length;
                 selectAll.checked = checkedCount === referenceCheckboxes.length;
                 selectAll.indeterminate = checkedCount > 0 && !selectAll.checked;
+                updateDeleteSelectedButton();
             });
         });
+
+        updateDeleteSelectedButton();
     </script>
 {% endif %}
 
