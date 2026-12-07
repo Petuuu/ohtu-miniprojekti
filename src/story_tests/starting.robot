@@ -36,7 +36,7 @@ After switching reference type in dropdown the field changes according to it
 
     Click  text=Optional fields
     ${optional_fields}=  Get Text  id=optional-fields
-    Should Contain  ${optional_fields}  Howpublished
+    Should Contain  ${optional_fields}  How published
     Should Not Contain  ${optional_fields}  Address
     Click  text=Other fields
     ${other_fields}=  Get Text  id=other-fields
@@ -44,7 +44,7 @@ After switching reference type in dropdown the field changes according to it
 
     Select Options By    id=entry_type    value    article
     ${fields}=  Get Text  id=required-fields
-    Should Contain  ${fields}  Key
+    Should Contain  ${fields}  Citation key
     Should Contain  ${fields}  Author
     Should Not Contain  ${fields}  Chapter
     ${optional_fields}=  Get Text  id=optional-fields
