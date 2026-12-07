@@ -181,8 +181,7 @@ field_labels = {
 }
 
 app.jinja_env.filters["label"] = lambda attribute: field_labels.get(
-    attribute,
-    attribute.replace('_', ' ').capitalize()
+    attribute, attribute.replace("_", " ").capitalize()
 )
 
 
@@ -292,7 +291,11 @@ def edit_reference(key):
 
 @app.route("/generate_bibtex", methods=["POST"])
 def generate_bibtex():
-    references = bibtex_service.generate(reference_service.get_references())
+    references = [
+        reference_service.find_by_key(key)
+        for key in request.form.getlist("selected_references")
+    ]
+    references = bibtex_service.generate(references)
     return render_template("bibtex.html", references=references)
 
 

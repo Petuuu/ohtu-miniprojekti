@@ -32,14 +32,14 @@
                 <input type="checkbox" id="select-all" name="select-all" />
                 Select all
             </label>
-            <form id="delete-selected-form" action="{{ url_for('delete_selected') }}"
-                onsubmit="return confirmSelectedDeletion()"
+            <form id="selected-references-form" action="{{ url_for('delete_selected') }}"
+                onsubmit="return confirmSelectedDeletion(event)"
                 method="post">
-                <button type="submit" id="delete-selected-button" disabled>Delete selected</button>
             </form>
-            <form action="{{ url_for('generate_bibtex') }}" method="post">
-                <button type="submit">Generate BibTeX</button>
-            </form>
+            <button type="submit" id="delete-selected-button" form="selected-references-form"
+                disabled>Delete selected</button>
+            <button type="submit" form="selected-references-form"
+                formaction="{{ url_for('generate_bibtex') }}">Generate BibTeX</button>
         {% endif %}
     </div>
 </div>
@@ -50,7 +50,7 @@
         {% for reference in references %}
             <article class="reference">
                 <input type="checkbox" id="{{ reference.key }}" name="selected_references"
-                    value="{{ reference.key }}" form="delete-selected-form" />
+                    value="{{ reference.key }}" form="selected-references-form" />
                 <label for="{{ reference.key }}" class="h3">@{{ reference.entry_type }}: {{ reference.title }}</label>
                 <dl>
                     {% for attribute, value in reference.dict.items() %}
@@ -86,7 +86,11 @@
             deleteSelectedButton.disabled = checkedCount === 0;
         }
 
-        function confirmSelectedDeletion() {
+        function confirmSelectedDeletion(event) {
+            if (event.submitter && event.submitter.id !== "delete-selected-button") {
+                return true;
+            }
+
             const checkedCount = document.querySelectorAll(
                 ".references .reference input[type='checkbox']:checked"
             ).length;

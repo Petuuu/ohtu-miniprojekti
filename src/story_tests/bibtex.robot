@@ -9,7 +9,8 @@ Test Setup  Go To  ${HOME_URL}
 Generate BibTeX opens export page with code block
     [Teardown]  Remove References  robot_bibtex_export
     Add Article For Export
-    Click  css=form[action="/generate_bibtex"] button
+    Click  id=robot_bibtex_export
+    Click  css=button[formaction="/generate_bibtex"]
     Get Url  *=  /generate_bibtex
     Get Text  h2  ==  BibTeX document
     Get Element Count  css=.code code  ==  1
@@ -19,7 +20,8 @@ Generate BibTeX opens export page with code block
 Generated BibTeX has valid structure and reference content
     [Teardown]  Remove References  robot_bibtex_export
     Add Article For Export
-    Click  css=form[action="/generate_bibtex"] button
+    Click  id=robot_bibtex_export
+    Click  css=button[formaction="/generate_bibtex"]
     ${bibtex}=  Get Text  css=.code code
     ${bibtex}=  Strip String  ${bibtex}
     Should Start With  ${bibtex}  @article{robot_bibtex_export,
