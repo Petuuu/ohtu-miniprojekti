@@ -38,10 +38,10 @@
     <div class="references">
         {% for reference in references %}
             <article class="reference">
-                <h3>{{ reference.title }}</h3>
+                <h3>@{{ reference.entry_type }}: {{ reference.title }}</h3>
                 <dl>
                     {% for attribute, value in reference.dict.items() %}
-                        {% if value %}
+                        {% if value and attribute not in ('entry_type', 'title') %}
                             <dt>{{ attribute }}</dt>
                             <dd>{{ value }}</dd>
                         {% endif %}
