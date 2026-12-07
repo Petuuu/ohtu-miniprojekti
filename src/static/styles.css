@@ -168,6 +168,10 @@ form h3 {
     margin-top: .85rem;
 }
 
+.content > form[action$="/delete"] {
+    margin-top: .85rem;
+}
+
 .field,
 [data-field] {
     display: flex;
