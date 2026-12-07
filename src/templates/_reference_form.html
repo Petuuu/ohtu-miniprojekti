@@ -6,7 +6,7 @@
                 <option value="{{ entry_type }}" 
                     {% if form_values.get('entry_type', 'article') == entry_type %}
                     selected
-                    {% endif %}>{{ entry_type|capitalize }}
+                    {% endif %}>{{ entry_type|label }}
                 </option>
             {% endfor %}
         </select>
@@ -16,7 +16,7 @@
     {% if selected_type not in required_fields %}{% set selected_type = 'article' %}{% endif %}
     {% macro field_input(field) %}
         <div data-field="{{ field }}">
-            <label for="{{ field }}">{{ field.replace('_', ' ')|capitalize }}{% if field == 'key' or field in required_fields[selected_type][0] %}*{% endif %}</label>
+            <label for="{{ field }}">{{ field.replace('_', ' ')|label }}{% if field == 'key' or field in required_fields[selected_type][0] %}*{% endif %}</label>
             {% if field == 'note' %}
             <textarea id="{{ field }}" name="{{ field }}" rows="5" cols="33" {% if field == 'key' or field in required_fields[selected_type][0] %}required{% endif %}>{{ form_values.get(field, '') or '' }}</textarea>
             {% else %}

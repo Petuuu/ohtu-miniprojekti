@@ -145,6 +145,46 @@ required_fields = {
     for entry_type, required in required_bibtex_fields.items()
 }
 
+field_labels = {
+    "key": "Citation key",
+    "entry_type": "Entry type",
+    "address": "Address",
+    "annote": "Annotation",
+    "author": "Author",
+    "booktitle": "Book title",
+    "chapter": "Chapter",
+    "crossref": "Cross-reference",
+    "doi": "DOI",
+    "edition": "Edition",
+    "editor": "Editor",
+    "email": "Email",
+    "eprint": "E-print",
+    "howpublished": "How published",
+    "institution": "Institution",
+    "isbn": "ISBN",
+    "issn": "ISSN",
+    "journal": "Journal",
+    "month": "Month",
+    "note": "Note",
+    "number": "Number",
+    "organization": "Organization",
+    "pages": "Pages",
+    "publisher": "Publisher",
+    "school": "School",
+    "series": "Series",
+    "title": "Title",
+    "type": "Type",
+    "url": "URL",
+    "volume": "Volume",
+    "year": "Year",
+    "zblnumber": "Zbl number",
+}
+
+app.jinja_env.filters["label"] = lambda attribute: field_labels.get(
+    attribute,
+    attribute.replace('_', ' ').capitalize()
+)
+
 
 @app.route("/")
 def index():
