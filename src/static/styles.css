@@ -269,10 +269,12 @@ details[open] summary {
     margin-bottom: .5rem;
 }
 
-button[data-testid^="edit-"] {
+button[data-testid^="edit-"],
+button.button-neutral {
     background: var(--neutral);
 }
-button[data-testid^="edit-"]:hover {
+button[data-testid^="edit-"]:hover,
+button.button-neutral:hover {
     background: var(--neutral-hover);
 }
 
