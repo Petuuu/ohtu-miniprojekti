@@ -38,7 +38,8 @@
     <div class="references">
         {% for reference in references %}
             <article class="reference">
-                <h3>{{ reference.title }}</h3>
+                <input type="checkbox" id="{{ reference.key }}" name="{{ reference.key }}" />
+                <label for="{{ reference.key }}" class="h3">{{ reference.title }}</label>
                 <dl>
                     {% for attribute, value in reference.dict.items() %}
                         {% if value %}

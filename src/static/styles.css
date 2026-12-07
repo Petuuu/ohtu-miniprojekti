@@ -61,7 +61,8 @@ h2 {
     font-size: 1.25rem;
 }
 
-h3 {
+h3, .h3 {
+    color: black;
     margin: 0 0 .35rem;
     font-size: 1rem;
     font-weight: 600;
