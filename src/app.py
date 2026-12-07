@@ -93,7 +93,6 @@ required_fields = {
 
 @app.route("/")
 def index():
-    print(required_fields)
     references = reference_service.get_references()
     return render_template(
         "index.html",
