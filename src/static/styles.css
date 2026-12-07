@@ -160,6 +160,21 @@ form h3 {
     margin: 0;
 }
 
+.references-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.75rem;
+    padding-bottom: .4rem;
+    border-bottom: 2px solid var(--accent);
+}
+
+.references-header h2 {
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
 .content > form {
     display: flex;
     flex-direction: column;
