@@ -151,17 +151,62 @@ form h3 {
 }
 
 .content > form.search {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: .5rem;
-}
-
-.content > form.search label {
-    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
 }
 
 .content > form.search button {
-    align-self: stretch;
+    align-self: flex-start;
+}
+
+.search-field,
+.search-filter {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+}
+
+.search-filter {
+    min-width: 0;
+    margin: 0;
+    padding: .5rem .75rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.search-filter legend {
+    padding: 0 .25rem;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.search-filter-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.search-filter input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+.type-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .85rem;
+}
+
+.type-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+}
+
+.type-options input {
+    accent-color: var(--accent);
 }
 
 .content > form + .code {

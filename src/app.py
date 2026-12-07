@@ -1,5 +1,7 @@
 """Defines the Flask routes for the application."""
 
+from datetime import datetime
+
 from flask import flash, redirect, render_template, request
 
 from config import app
@@ -186,24 +188,66 @@ app.jinja_env.filters["label"] = lambda attribute: field_labels.get(
 )
 
 
+def render_index(references, **context):
+    current_year = datetime.now().year
+    template_context = {
+        "references": references,
+        "form_values": {},
+        "required_fields": required_fields,
+        "fields": keys,
+        "reference_types": list(required_fields),
+        "selected_types": list(required_fields),
+        "filter_values": {
+            "min_year": 0,
+            "max_year": current_year,
+            "max_year_limit": current_year,
+            "min_letter": ord("A"),
+            "max_letter": ord("Z"),
+        },
+    }
+    template_context.update(context)
+    return render_template("index.html", **template_context)
+
+
 @app.route("/")
 def index():
     references = reference_service.get_references()
-    return render_template(
-        "index.html",
-        references=references,
-        form_values={},
-        required_fields=required_fields,
-        fields=keys,
-    )
+    return render_index(references)
 
 
 @app.route("/search", methods=["POST"])
 def search_references():
     search_word = request.form.get("search", "").strip()
-    references = reference_service.search_references(search_word)
-    return render_template(
-        "search.html", references=references, search_word=search_word
+    filter_values = {
+        "min_year": int(request.form.get("min_year", 0)),
+        "max_year": int(request.form.get("max_year", datetime.now().year)),
+        "max_year_limit": datetime.now().year,
+        "min_letter": int(request.form.get("min_letter", ord("A"))),
+        "max_letter": int(request.form.get("max_letter", ord("Z"))),
+    }
+    selected_types = request.form.getlist("types")
+    references = reference_service.filter(
+        {
+            "search": search_word,
+            "year": (filter_values["min_year"], filter_values["max_year"]),
+            "letters": (
+                chr(filter_values["min_letter"]),
+                chr(filter_values["max_letter"]),
+            ),
+            "types": selected_types,
+            "include_undated": (
+                filter_values["min_year"] == 0
+                and filter_values["max_year"] == filter_values["max_year_limit"]
+            ),
+        }
+    )
+
+    return render_index(
+        references,
+        search_word=search_word,
+        selected_types=selected_types,
+        filter_values=filter_values,
+        search_performed=True,
     )
 
 
@@ -215,25 +259,13 @@ def add_reference():
     if reference_service.find_by_key(args["key"]):
         flash("key was already taken")
         references = reference_service.get_references()
-        return render_template(
-            "index.html",
-            references=references,
-            form_values=args,
-            required_fields=required_fields,
-            fields=keys,
-        )
+        return render_index(references, form_values=args)
     try:
         reference_service.create_reference(args)
     except ValueError as e:
         flash(str(e))
         references = reference_service.get_references()
-        return render_template(
-            "index.html",
-            references=references,
-            form_values=args,
-            required_fields=required_fields,
-            fields=keys,
-        )
+        return render_index(references, form_values=args)
 
     return redirect("/")
 
