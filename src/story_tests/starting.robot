@@ -31,7 +31,7 @@ After deleting a reference it disappears from the main page
 After switching reference type in dropdown the field changes according to it
     Select Options By    id=entry_type    value    misc
     ${fields}=  Get Text  id=required-fields
-    Should Contain  ${fields}  Key
+    Should Contain  ${fields}  Citation key
     Should Not Contain  ${fields}  Author
 
     Click  text=Optional fields
