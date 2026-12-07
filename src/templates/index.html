@@ -13,8 +13,42 @@
 
 <h2>Search references</h2>
 <form action="{{ url_for('search_references') }}" method="post" class="search">
-    <label for="search">Search by key or title</label>
-    <input type="search" id="search" name="search" required>
+    <div class="search-field">
+        <label for="search">Search by key or title</label>
+        <input type="search" id="search" name="search" value="{{ search_word|default('') }}">
+    </div>
+    <div class="search-filter-row">
+        <fieldset class="search-filter">
+            <legend>Year</legend>
+            <label for="min_year">Minimum year: <output id="min_year_value">{{ filter_values.min_year }}</output></label>
+            <input type="range" id="min_year" name="min_year" min="0" max="{{ filter_values.max_year_limit }}"
+                    value="{{ filter_values.min_year }}" data-output="min_year_value">
+            <label for="max_year">Maximum year: <output id="max_year_value">{{ filter_values.max_year }}</output></label>
+            <input type="range" id="max_year" name="max_year" min="0" max="{{ filter_values.max_year_limit }}"
+                    value="{{ filter_values.max_year }}" data-output="max_year_value">
+        </fieldset>
+        <fieldset class="search-filter">
+            <legend>Title first letter</legend>
+            <label for="min_letter">From: <output id="min_letter_value">A</output></label>
+            <input type="range" id="min_letter" name="min_letter" min="65" max="90"
+                    value="{{ filter_values.min_letter }}" data-output="min_letter_value" data-format="letter">
+            <label for="max_letter">To: <output id="max_letter_value">Z</output></label>
+            <input type="range" id="max_letter" name="max_letter" min="65" max="90"
+                    value="{{ filter_values.max_letter }}" data-output="max_letter_value" data-format="letter">
+        </fieldset>
+    </div>
+    <fieldset class="search-filter">
+        <legend>Reference types</legend>
+        <div class="type-options">
+            {% for reference_type in reference_types %}
+                <label for="type-{{ reference_type }}">
+                    <input type="checkbox" id="type-{{ reference_type }}" name="types"
+                            value="{{ reference_type }}" {% if reference_type in selected_types %}checked{% endif %}>
+                    {{ reference_type }}
+                </label>
+            {% endfor %}
+        </div>
+    </fieldset>
     <button type="submit" class="search">Search</button>
 </form>
 
@@ -33,7 +67,11 @@
     {% endif %}
 </div>
 {% if references|length == 0 %}
-    <p class="empty-state">No references yet.</p>
+    {% if search_performed|default(false) %}
+        <p class="empty-state">No references matched search.</p>
+    {% else %}
+        <p class="empty-state">No references yet.</p>
+    {% endif %}
 {% else %}
     <div class="references">
         {% for reference in references %}
@@ -62,5 +100,19 @@
         {% endfor %}
     </div>
 {% endif %}
+
+<script>
+    document.querySelectorAll("[data-output]").forEach((slider) => {
+        const output = document.getElementById(slider.dataset.output);
+        const updateOutput = () => {
+            const value = Number(slider.value);
+            output.value = slider.dataset.format === "letter"
+                ? String.fromCharCode(value)
+                : value;
+        };
+        slider.addEventListener("input", updateOutput);
+        updateOutput();
+    });
+</script>
 
 {% endblock %}
