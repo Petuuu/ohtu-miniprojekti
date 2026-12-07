@@ -64,15 +64,19 @@ optional_bibtex_fields = {
     "article": ["volume", "number", "pages", "month", "note"],
     "book": ["volume", "number", "series", "address", "edition", "month", "note"],
     "booklet": ["author", "howpublished", "address", "month", "year", "note"],
-    "conference": ["editor", "volume", "number", "series", "pages", "address", "month", "organization", "publisher", "note"],
+    "conference": ["editor", "volume", "number", "series", "pages", 
+                   "address", "month", "organization", "publisher", "note"],
     "inbook": ["volume", "number", "series", "type", "address", "edition", "month", "note"],
-    "incollection": ["editor", "volume", "number", "series", "type", "chapter", "pages", "address", "edition", "month", "note"],
-    "inproceedings": ["editor", "volume", "number", "series", "pages", "address", "month", "organization", "publisher", "note"],
+    "incollection": ["editor", "volume", "number", "series", "type", "chapter", "pages", 
+                     "address", "edition", "month", "note"],
+    "inproceedings": ["editor", "volume", "number", "series", "pages",
+                       "address", "month", "organization", "publisher", "note"],
     "manual": ["author", "organization", "address", "edition", "month", "year", "note"],
     "mastersthesis": ["type", "address", "month", "note"],
     "misc": ["author", "title", "howpublished", "month", "year", "note"],
     "phdthesis": ["type", "address", "month", "note"],
-    "proceedings": ["editor", "volume", "number", "series", "address", "month", "organization", "publisher", "note"],
+    "proceedings": ["editor", "volume", "number", "series", "address", "month", 
+                    "organization", "publisher", "note"],
     "techreport": ["type", "number", "address", "month", "note"],
     "unpublished": ["month", "year"],
 }
@@ -84,7 +88,8 @@ required_fields = {
         [
             field
             for field in keys
-            if field not in ("key", "entry_type") and field not in required and field not in optional_bibtex_fields[entry_type]
+            if field not in ("key", "entry_type") and field not in required
+            and field not in optional_bibtex_fields[entry_type]
         ],
     )
     for entry_type, required in required_bibtex_fields.items()
