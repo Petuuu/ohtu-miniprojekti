@@ -32,6 +32,9 @@
                 <input type="checkbox" id="select-all" name="select-all" />
                 Select all
             </label>
+            <form id="delete-selected-form" action="{{ url_for('delete_selected') }}" method="post">
+                <button type="submit">Delete selected</button>
+            </form>
             <form action="{{ url_for('generate_bibtex') }}" method="post">
                 <button type="submit">Generate BibTeX</button>
             </form>
@@ -44,7 +47,8 @@
     <div class="references">
         {% for reference in references %}
             <article class="reference">
-                <input type="checkbox" id="{{ reference.key }}" name="{{ reference.key }}" />
+                <input type="checkbox" id="{{ reference.key }}" name="selected_references"
+                    value="{{ reference.key }}" form="delete-selected-form" />
                 <label for="{{ reference.key }}" class="h3">@{{ reference.entry_type }}: {{ reference.title }}</label>
                 <dl>
                     {% for attribute, value in reference.dict.items() %}
