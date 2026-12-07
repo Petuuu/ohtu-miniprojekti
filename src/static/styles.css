@@ -61,6 +61,42 @@ h2 {
     font-size: 1.25rem;
 }
 
+.references-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.references-header h2 {
+    flex: 1;
+    margin-bottom: .75rem;
+}
+
+.reference-controls {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.reference-controls form {
+    margin: 0;
+}
+
+.select-all-control {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--text);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.select-all-control input {
+    margin: 0;
+    accent-color: var(--accent);
+}
+
 h3, .h3 {
     color: black;
     margin: 0 0 .35rem;
