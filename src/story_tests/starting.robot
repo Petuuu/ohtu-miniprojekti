@@ -34,11 +34,24 @@ After switching reference type in dropdown the field changes according to it
     Should Contain  ${fields}  Key
     Should Not Contain  ${fields}  Author
 
+    Click  text=Optional fields
+    ${optional_fields}=  Get Text  id=optional-fields
+    Should Contain  ${optional_fields}  Howpublished
+    Should Not Contain  ${optional_fields}  Address
+    Click  text=Other fields
+    ${other_fields}=  Get Text  id=other-fields
+    Should Contain  ${other_fields}  Address
+
     Select Options By    id=entry_type    value    article
     ${fields}=  Get Text  id=required-fields
     Should Contain  ${fields}  Key
     Should Contain  ${fields}  Author
     Should Not Contain  ${fields}  Chapter
+    ${optional_fields}=  Get Text  id=optional-fields
+    Should Contain  ${optional_fields}  Volume
+    Should Not Contain  ${optional_fields}  Address
+    ${other_fields}=  Get Text  id=other-fields
+    Should Contain  ${other_fields}  Address
 
 *** Keywords ***
 Add Reference
