@@ -381,6 +381,36 @@ def search_references():
         selected_types=selected_types,
         filter_values=filter_values,
         search_performed=True,
+    filter_values = {
+        "min_year": int(request.form.get("min_year", 0)),
+        "max_year": int(request.form.get("max_year", datetime.now().year)),
+        "max_year_limit": datetime.now().year,
+        "min_letter": int(request.form.get("min_letter", ord("A"))),
+        "max_letter": int(request.form.get("max_letter", ord("Z"))),
+    }
+    selected_types = request.form.getlist("types")
+    references = reference_service.filter(
+        {
+            "search": search_word,
+            "year": (filter_values["min_year"], filter_values["max_year"]),
+            "letters": (
+                chr(filter_values["min_letter"]),
+                chr(filter_values["max_letter"]),
+            ),
+            "types": selected_types,
+            "include_undated": (
+                filter_values["min_year"] == 0
+                and filter_values["max_year"] == filter_values["max_year_limit"]
+            ),
+        }
+    )
+
+    return render_index(
+        references,
+        search_word=search_word,
+        selected_types=selected_types,
+        filter_values=filter_values,
+        search_performed=True,
     )
 
 

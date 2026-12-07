@@ -11,6 +11,13 @@
     {% endif %}
 {% endwith %}
 
+<h2>Search references</h2>
+<form action="{{ url_for('search_references') }}" method="post" class="search">
+    <label for="search">Search by key or title</label>
+    <input type="search" id="search" name="search" required>
+    <button type="submit" class="search">Search</button>
+</form>
+
 <h2>Add a reference</h2>
 
 {% set form_action = url_for('add_reference') %}
@@ -92,6 +99,11 @@
     {% endif %}
 </div>
 {% if references|length == 0 %}
+    {% if search_performed|default(false) %}
+        <p class="empty-state">No references matched search.</p>
+    {% else %}
+        <p class="empty-state">No references yet.</p>
+    {% endif %}
     {% if search_performed|default(false) %}
         <p class="empty-state">No references matched search.</p>
     {% else %}
