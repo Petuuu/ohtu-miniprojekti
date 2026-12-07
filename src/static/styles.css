@@ -217,7 +217,8 @@ form h3 {
 }
 
 #required-fields,
-#optional-fields {
+#optional-fields,
+#other-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .6rem 1rem;
