@@ -11,7 +11,7 @@ Generate BibTeX opens export page with code block
     Add Article For Export
     Click  css=form[action="/generate_bibtex"] button
     Get Url  *=  /generate_bibtex
-    Get Text  h2  ==  BibTex document
+    Get Text  h2  ==  BibTeX document
     Get Element Count  css=.code code  ==  1
     ${bibtex}=  Get Text  css=.code code
     Should Start With  ${bibtex}  @article{robot_bibtex_export,
