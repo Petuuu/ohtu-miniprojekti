@@ -33,7 +33,10 @@ def test_fetch_doi_rejects_empty_doi_without_network_call():
 @pytest.mark.parametrize(
     ("failure", "error_code"),
     [
-        (HTTPError("https://doi.org/10.1234/missing", 404, "Not Found", None, None), "resolver_http_error"),
+        (
+            HTTPError("https://doi.org/10.1234/missing", 404, "Not Found", None, None),
+            "resolver_http_error",
+        ),
         (URLError("connection failed"), "resolver_unavailable"),
         (TimeoutError(), "resolver_unavailable"),
     ],

@@ -187,7 +187,6 @@ app.jinja_env.filters["label"] = lambda attribute: field_labels.get(
 )
 
 
-
 @app.route("/")
 def index():
     references = reference_service.get_references()
