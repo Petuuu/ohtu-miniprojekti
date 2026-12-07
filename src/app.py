@@ -161,8 +161,12 @@ def render_index(references, **context):
             "min_year": 0,
             "max_year": current_year,
             "max_year_limit": current_year,
+            "min_year_text": 0,
+            "max_year_text": current_year,
             "min_letter": ord("A"),
             "max_letter": ord("Z"),
+            "min_letter_text": "A",
+            "max_letter_text": "Z",
         },
     }
     template_context.update(context)
@@ -178,26 +182,65 @@ def index():
 @app.route("/search", methods=["POST"])
 def search_references():
     search_word = request.form.get("search", "").strip()
+    current_year = datetime.now().year
+    min_year_text = request.form.get("min_year", "0").strip()
+    max_year_text = request.form.get("max_year", str(current_year)).strip()
+    min_letter_text = request.form.get("min_letter", "A").strip().upper()
+    max_letter_text = request.form.get("max_letter", "Z").strip().upper()
     filter_values = {
-        "min_year": int(request.form.get("min_year", 0)),
-        "max_year": int(request.form.get("max_year", datetime.now().year)),
-        "max_year_limit": datetime.now().year,
-        "min_letter": int(request.form.get("min_letter", ord("A"))),
-        "max_letter": int(request.form.get("max_letter", ord("Z"))),
+        "min_year": 0,
+        "max_year": current_year,
+        "max_year_limit": current_year,
+        "min_year_text": min_year_text,
+        "max_year_text": max_year_text,
+        "min_letter": ord("A"),
+        "max_letter": ord("Z"),
+        "min_letter_text": min_letter_text,
+        "max_letter_text": max_letter_text,
     }
     selected_types = request.form.getlist("types")
+
+    try:
+        if not min_year_text or not max_year_text:
+            raise ValueError("Both year limits are required")
+        reference_service.validate({"year": min_year_text})
+        reference_service.validate({"year": max_year_text})
+        min_year = int(min_year_text)
+        max_year = int(max_year_text)
+        if min_year > max_year:
+            raise ValueError("Minimum year must not exceed maximum year")
+        if len(min_letter_text) != 1 or not "A" <= min_letter_text <= "Z":
+            raise ValueError("Minimum title letter must be between A and Z")
+        if len(max_letter_text) != 1 or not "A" <= max_letter_text <= "Z":
+            raise ValueError("Maximum title letter must be between A and Z")
+        if min_letter_text > max_letter_text:
+            raise ValueError("Starting title letter must not exceed ending letter")
+    except ValueError as error:
+        flash(str(error))
+        return render_index(
+            reference_service.get_references(),
+            search_word=search_word,
+            selected_types=selected_types,
+            filter_values=filter_values,
+            search_performed=True,
+        )
+
+    filter_values.update(
+        {
+            "min_year": min_year,
+            "max_year": max_year,
+            "min_letter": ord(min_letter_text),
+            "max_letter": ord(max_letter_text),
+        }
+    )
     references = reference_service.filter(
         {
             "search": search_word,
-            "year": (filter_values["min_year"], filter_values["max_year"]),
-            "letters": (
-                chr(filter_values["min_letter"]),
-                chr(filter_values["max_letter"]),
-            ),
+            "year": (min_year, max_year),
+            "letters": (min_letter_text, max_letter_text),
             "types": selected_types,
             "include_undated": (
-                filter_values["min_year"] == 0
-                and filter_values["max_year"] == filter_values["max_year_limit"]
+                min_year == 0 and max_year == filter_values["max_year_limit"]
             ),
         }
     )

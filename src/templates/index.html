@@ -20,21 +20,39 @@
     <div class="search-filter-row">
         <fieldset class="search-filter">
             <legend>Year</legend>
-            <label for="min_year">Minimum year: <output id="min_year_value">{{ filter_values.min_year }}</output></label>
-            <input type="range" id="min_year" name="min_year" min="0" max="{{ filter_values.max_year_limit }}"
-                    value="{{ filter_values.min_year }}" data-output="min_year_value">
-            <label for="max_year">Maximum year: <output id="max_year_value">{{ filter_values.max_year }}</output></label>
-            <input type="range" id="max_year" name="max_year" min="0" max="{{ filter_values.max_year_limit }}"
-                    value="{{ filter_values.max_year }}" data-output="max_year_value">
+            <label for="min_year">Minimum year</label>
+            <div class="range-control">
+                <input type="range" id="min_year_slider" min="0" max="{{ filter_values.max_year_limit }}"
+                        value="{{ filter_values.min_year }}" data-target="min_year">
+                <input type="number" id="min_year" name="min_year" min="0"
+                        max="{{ filter_values.max_year_limit }}" step="1"
+                        value="{{ filter_values.min_year_text }}" required>
+            </div>
+            <label for="max_year">Maximum year</label>
+            <div class="range-control">
+                <input type="range" id="max_year_slider" min="0" max="{{ filter_values.max_year_limit }}"
+                        value="{{ filter_values.max_year }}" data-target="max_year">
+                <input type="number" id="max_year" name="max_year" min="0"
+                        max="{{ filter_values.max_year_limit }}" step="1"
+                        value="{{ filter_values.max_year_text }}" required>
+            </div>
         </fieldset>
         <fieldset class="search-filter">
             <legend>Title first letter</legend>
-            <label for="min_letter">From: <output id="min_letter_value">A</output></label>
-            <input type="range" id="min_letter" name="min_letter" min="65" max="90"
-                    value="{{ filter_values.min_letter }}" data-output="min_letter_value" data-format="letter">
-            <label for="max_letter">To: <output id="max_letter_value">Z</output></label>
-            <input type="range" id="max_letter" name="max_letter" min="65" max="90"
-                    value="{{ filter_values.max_letter }}" data-output="max_letter_value" data-format="letter">
+            <label for="min_letter">From</label>
+            <div class="range-control">
+                <input type="range" id="min_letter_slider" min="65" max="90"
+                        value="{{ filter_values.min_letter }}" data-target="min_letter" data-format="letter">
+                <input type="text" id="min_letter" name="min_letter" maxlength="1"
+                        pattern="[A-Za-z]" value="{{ filter_values.min_letter_text }}" required>
+            </div>
+            <label for="max_letter">To</label>
+            <div class="range-control">
+                <input type="range" id="max_letter_slider" min="65" max="90"
+                        value="{{ filter_values.max_letter }}" data-target="max_letter" data-format="letter">
+                <input type="text" id="max_letter" name="max_letter" maxlength="1"
+                        pattern="[A-Za-z]" value="{{ filter_values.max_letter_text }}" required>
+            </div>
         </fieldset>
     </div>
     <fieldset class="search-filter">
@@ -102,16 +120,27 @@
 {% endif %}
 
 <script>
-    document.querySelectorAll("[data-output]").forEach((slider) => {
-        const output = document.getElementById(slider.dataset.output);
-        const updateOutput = () => {
+    document.querySelectorAll("[data-target]").forEach((slider) => {
+        const input = document.getElementById(slider.dataset.target);
+        const updateFromSlider = () => {
             const value = Number(slider.value);
-            output.value = slider.dataset.format === "letter"
+            input.value = slider.dataset.format === "letter"
                 ? String.fromCharCode(value)
                 : value;
         };
-        slider.addEventListener("input", updateOutput);
-        updateOutput();
+        const updateFromInput = () => {
+            if (slider.dataset.format === "letter") {
+                const letter = input.value.trim().toUpperCase();
+                if (/^[A-Z]$/.test(letter)) {
+                    input.value = letter;
+                    slider.value = letter.charCodeAt(0);
+                }
+            } else if (input.value && input.validity.valid) {
+                slider.value = input.value;
+            }
+        };
+        slider.addEventListener("input", updateFromSlider);
+        input.addEventListener("input", updateFromInput);
     });
 </script>
 
