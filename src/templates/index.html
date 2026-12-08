@@ -11,6 +11,22 @@
     {% endif %}
 {% endwith %}
 
+
+<h2>Add a reference</h2>
+
+{% set form_action = url_for('add_reference') %}
+{% set submit_label = 'Add' %}
+{% include "_reference_form.html" with context %}
+
+<div style="display: flex; justify-content: space-between;">
+    <h2>References</h2>
+    {% if references %}
+        <form action="{{ url_for('generate_bibtex') }}" method="post">
+            <button type="submit">Generate BibTex</button>
+        </form>
+    {% endif %}
+</div>
+
 <h2>Search references</h2>
 <form action="{{ url_for('search_references') }}" method="post" class="search">
     <div class="search-field">
@@ -70,20 +86,6 @@
     <button type="submit" class="search">Search</button>
 </form>
 
-<h2>Add a reference</h2>
-
-{% set form_action = url_for('add_reference') %}
-{% set submit_label = 'Add' %}
-{% include "_reference_form.html" with context %}
-
-<div style="display: flex; justify-content: space-between;">
-    <h2>References</h2>
-    {% if references %}
-        <form action="{{ url_for('generate_bibtex') }}" method="post">
-            <button type="submit">Generate BibTex</button>
-        </form>
-    {% endif %}
-</div>
 {% if references|length == 0 %}
     {% if search_performed|default(false) %}
         <p class="empty-state">No references matched search.</p>
