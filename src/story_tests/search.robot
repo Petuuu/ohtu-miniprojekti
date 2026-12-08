@@ -55,6 +55,20 @@ Reference type filter supports selecting and clearing all
     Click  id=type-article
     ${selected_count}=  Get Element Count  css=input[name="types"]:checked
     Should Be True  ${selected_count} < ${type_count}
+    Click  id=choose-type-filter
+    ${dropdown_open}=  Get Element Count  css=.type-dropdown[open]
+    Should Be Equal As Integers  ${dropdown_open}  0
+    ${selected_after_choose}=  Get Element Count  css=input[name="types"]:checked
+    Should Be Equal As Integers  ${selected_after_choose}  ${selected_count}
+
+Reference type dropdown closes when clicking outside
+    Click  text=Filters
+    Click  css=.type-dropdown > summary
+    ${dropdown_open}=  Get Element Count  css=.type-dropdown[open]
+    Should Be Equal As Integers  ${dropdown_open}  1
+    Click  text=Search references
+    ${dropdown_open}=  Get Element Count  css=.type-dropdown[open]
+    Should Be Equal As Integers  ${dropdown_open}  0
 
 Reset filters returns to the home page after searching
     ${reset_button_count}=  Get Element Count  id=reset-filters
