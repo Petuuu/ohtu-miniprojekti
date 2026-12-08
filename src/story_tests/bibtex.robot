@@ -95,8 +95,10 @@ Select All checks every reference checkbox
     Add Article  robot_select1  Select One  Select Title  Select Journal  2021
     Add Article  robot_select2  Select Two  Select Title  Select Journal  2022
     Get Element Count  css=.references .reference input[type='checkbox']:checked  ==  0
+    ${checkbox_count}=  Get Element Count  css=.references .reference input[type='checkbox']
     Check Checkbox  id=select-all
-    Get Element Count  css=.references .reference input[type='checkbox']:checked  ==  2
+    ${checked_count}=  Get Element Count  css=.references .reference input[type='checkbox']:checked
+    Should Be Equal As Integers  ${checked_count}  ${checkbox_count}
     Uncheck Checkbox  id=select-all
     Get Element Count  css=.references .reference input[type='checkbox']:checked  ==  0
 
@@ -104,10 +106,13 @@ Uncheck reference clears Select All
     [Teardown]  Remove References  robot_select1  robot_select2
     Add Article  robot_select1  Select One  Select Title  Select Journal  2021
     Add Article  robot_select2  Select Two  Select Title  Select Journal  2022
+    ${checkbox_count}=  Get Element Count  css=.references .reference input[type='checkbox']
     Check Checkbox  id=select-all
-    Get Element Count  css=.references .reference input[type='checkbox']:checked  ==  2
+    ${checked_count}=  Get Element Count  css=.references .reference input[type='checkbox']:checked
+    Should Be Equal As Integers  ${checked_count}  ${checkbox_count}
     Uncheck Checkbox  id=-robot_select1
-    Get Element Count  css=.references .reference input[type='checkbox']:checked  ==  1
+    Get Element Count  css=input[id="-robot_select1"]:checked  ==  0
+    Get Element Count  css=input[id="-robot_select2"]:checked  ==  1
     Get Element Count  css=#select-all:checked  ==  0
 
 *** Keywords ***
