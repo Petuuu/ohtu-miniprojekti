@@ -61,25 +61,36 @@ h2 {
     font-size: 1.25rem;
 }
 
+.bibtex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.75rem;
+    padding-bottom: .4rem;
+}
+
 .references-header {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    align-items: center;
+    margin-top: 1.75rem;
+    padding-bottom: .4rem;
+    border-bottom: 2px solid var(--accent);
 }
 
 .references-header h2 {
-    flex: 1;
-    margin-bottom: .75rem;
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: none;
 }
 
-.reference-controls {
+.controls {
     display: flex;
     align-items: center;
     gap: .75rem;
 }
 
-.reference-controls form {
+.controls form {
     margin: 0;
 }
 
@@ -161,21 +172,6 @@ form h3 {
 
 .actions form {
     margin: 0;
-}
-
-.references-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 1.75rem;
-    padding-bottom: .4rem;
-    border-bottom: 2px solid var(--accent);
-}
-
-.references-header h2 {
-    margin: 0;
-    padding-bottom: 0;
-    border-bottom: none;
 }
 
 .content > form {
@@ -305,10 +301,12 @@ details[open] summary {
     margin-bottom: .5rem;
 }
 
-button[data-testid^="edit-"] {
+button[data-testid^="edit-"],
+button.neutral-button {
     background: var(--neutral);
 }
-button[data-testid^="edit-"]:hover {
+button[data-testid^="edit-"]:hover,
+button.neutral-button:hover {
     background: var(--neutral-hover);
 }
 

@@ -13,12 +13,40 @@
 
 <h2>BibTeX document</h2>
 
-<form action="{{ url_for('index') }}" method="get">
-    <button type="submit">Back to references</button>
-</form>
+<div class="bibtex-header">
+    <form action="{{ url_for('index') }}" method="get">
+        <button type="submit" class="neutral-button">Back to references</button>
+    </form>
+    <div class="controls">
+        <button onclick="copyCode()">Copy code</button>
+        <button onclick="downloadCode()">Download .bib</button>
+    </div>
+</div>
+
+<div id="copy-flash" class="flash" hidden>Copied BibTeX code</div>
 
 <div class="code">
-<code>{{ references }}</code>
+<code id="code">{{ references }}</code>
 </div>
+
+<script>
+    function copyCode() {
+        navigator.clipboard.writeText(document.getElementById("code").textContent)
+            .then(() => {
+                const flash = document.getElementById("copy-flash");
+                flash.hidden = false;
+                setTimeout(() => flash.hidden = true, 2000);
+            });
+    }
+
+    function downloadCode() {
+        const code = document.getElementById("code").textContent;
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([code], { type: "application/x-bibtex" }));
+        link.download = "references.bib";
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+</script>
 
 {% endblock %}
