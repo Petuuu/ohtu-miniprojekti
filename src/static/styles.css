@@ -239,22 +239,99 @@ form h3 {
     gap: .75rem;
 }
 
-.search-filter input[type="range"] {
-    width: 100%;
-    accent-color: var(--accent);
-}
-
-.range-control {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 4.5rem;
-    align-items: center;
+.range-slider {
+    display: flex;
+    flex-direction: column;
     gap: .5rem;
 }
 
-.range-control input[type="number"],
-.range-control input[type="text"] {
+.range-slider__track {
+    position: relative;
+    height: 1.25rem;
+}
+
+.range-slider__track::before,
+.range-slider__fill {
+    position: absolute;
+    top: 50%;
+    height: 4px;
+    border-radius: 2px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.range-slider:not(.range-slider--ready) .range-slider__track {
+    display: none;
+}
+
+.range-slider__track::before {
+    content: "";
+    left: 0;
+    right: 0;
+    background: var(--border);
+}
+
+.range-slider__fill {
+    background: var(--accent);
+}
+
+.range-slider__input {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    margin: 0;
+    background: none;
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: none;
+}
+
+.range-slider__input::-webkit-slider-runnable-track,
+.range-slider__input::-moz-range-track {
+    height: 1.25rem;
+    background: transparent;
+    border: none;
+}
+
+.range-slider__input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    pointer-events: auto;
+    box-sizing: border-box;
+    width: 1rem;
+    height: 1rem;
+    margin-top: .125rem;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--surface);
+    cursor: grab;
+}
+
+.range-slider__input::-moz-range-thumb {
+    pointer-events: auto;
+    box-sizing: border-box;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--surface);
+    cursor: grab;
+}
+
+.range-slider__input:focus-visible::-webkit-slider-thumb,
+.range-slider__input:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.range-slider__output {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.range-slider__output input {
+    width: 4.5rem;
     padding: .2rem .35rem;
+    text-align: center;
 }
 
 .type-options {
