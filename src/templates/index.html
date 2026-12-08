@@ -114,7 +114,8 @@
                 onsubmit="return confirmSelectedDeletion(event)"
                 method="post">
             </form>
-            <button type="submit" id="delete-selected-button" form="selected-references-form"
+            <button type="submit" id="delete-selected-button" data-testid="delete-selected"
+                form="selected-references-form"
                 disabled hidden>Delete selected</button>
             <button type="submit" form="selected-references-form"
                 formaction="{{ url_for('generate_bibtex') }}">Generate BibTeX</button>
