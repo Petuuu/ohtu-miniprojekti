@@ -36,38 +36,46 @@
     <div class="search-filter-row">
         <fieldset class="search-filter">
             <legend>Year</legend>
-            <label for="min_year">Minimum year</label>
-            <div class="range-control">
-                <input type="range" id="min_year_slider" min="0" max="{{ filter_values.max_year_limit }}"
-                        value="{{ filter_values.min_year }}" data-target="min_year">
-                <input type="number" id="min_year" name="min_year" min="0"
+            <div class="range-slider" data-format="number"
+                data-min-input="min_year" data-max-input="max_year">
+                <div class="range-slider__track">
+                    <div class="range-slider__fill"></div>
+                    <input type="range" class="range-slider__input" data-role="min" min="0" max="{{ filter_values.max_year_limit }}"
+                        step="1" value="{{ filter_values.min_year }}" aria-label="Minimum year">
+                    <input type="range" class="range-slider__input" data-role="max" min="0" max="{{ filter_values.max_year_limit }}"
+                        step="1" value="{{ filter_values.max_year }}" aria-label="Maximum year">
+                </div>
+                <div class="range-slider__output">
+                    <label for="min_year">From</label>
+                    <input type="number" id="min_year" name="min_year" min="0"
                         max="{{ filter_values.max_year_limit }}" step="1"
                         value="{{ filter_values.min_year_text }}" required>
-            </div>
-            <label for="max_year">Maximum year</label>
-            <div class="range-control">
-                <input type="range" id="max_year_slider" min="0" max="{{ filter_values.max_year_limit }}"
-                        value="{{ filter_values.max_year }}" data-target="max_year">
-                <input type="number" id="max_year" name="max_year" min="0"
+                    <label for="max_year">To</label>
+                    <input type="number" id="max_year" name="max_year" min="0"
                         max="{{ filter_values.max_year_limit }}" step="1"
                         value="{{ filter_values.max_year_text }}" required>
+                </div>
             </div>
         </fieldset>
         <fieldset class="search-filter">
             <legend>Title first letter</legend>
-            <label for="min_letter">From</label>
-            <div class="range-control">
-                <input type="range" id="min_letter_slider" min="65" max="90"
-                        value="{{ filter_values.min_letter }}" data-target="min_letter" data-format="letter">
-                <input type="text" id="min_letter" name="min_letter" maxlength="1"
+            <div class="range-slider" data-format="letter"
+                data-min-input="min_letter" data-max-input="max_letter">
+                <div class="range-slider__track">
+                    <div class="range-slider__fill"></div>
+                    <input type="range" class="range-slider__input" data-role="min" min="65" max="90" step="1"
+                        value="{{ filter_values.min_letter }}" aria-label="First letter from">
+                    <input type="range" class="range-slider__input" data-role="max" min="65" max="90" step="1"
+                        value="{{ filter_values.max_letter }}" aria-label="First letter to">
+                </div>
+                <div class="range-slider__output">
+                    <label for="min_letter">From</label>
+                    <input type="text" id="min_letter" name="min_letter" maxlength="1"
                         pattern="[A-Za-z]" value="{{ filter_values.min_letter_text }}" required>
-            </div>
-            <label for="max_letter">To</label>
-            <div class="range-control">
-                <input type="range" id="max_letter_slider" min="65" max="90"
-                        value="{{ filter_values.max_letter }}" data-target="max_letter" data-format="letter">
-                <input type="text" id="max_letter" name="max_letter" maxlength="1"
+                    <label for="max_letter">To</label>
+                    <input type="text" id="max_letter" name="max_letter" maxlength="1"
                         pattern="[A-Za-z]" value="{{ filter_values.max_letter_text }}" required>
+                </div>
             </div>
         </fieldset>
     </div>
@@ -213,29 +221,6 @@
 {% endif %}
 
 <script>
-    document.querySelectorAll("[data-target]").forEach((slider) => {
-        const input = document.getElementById(slider.dataset.target);
-        const updateFromSlider = () => {
-            const value = Number(slider.value);
-            input.value = slider.dataset.format === "letter"
-                ? String.fromCharCode(value)
-                : value;
-        };
-        const updateFromInput = () => {
-            if (slider.dataset.format === "letter") {
-                const letter = input.value.trim().toUpperCase();
-                if (/^[A-Z]$/.test(letter)) {
-                    input.value = letter;
-                    slider.value = letter.charCodeAt(0);
-                }
-            } else if (input.value && input.validity.valid) {
-                slider.value = input.value;
-            }
-        };
-        slider.addEventListener("input", updateFromSlider);
-        input.addEventListener("input", updateFromInput);
-    });
-
     const typeCheckboxes = Array.from(document.querySelectorAll('input[name="types"]'));
     const typeSummary = document.getElementById("type-filter-summary");
     const selectAllTypes = document.getElementById("select-all-types");
@@ -273,5 +258,6 @@
         }
     });
 </script>
+<script src="{{ url_for('static', filename='scripts/range-slider.js') }}" defer></script>
 
 {% endblock %}

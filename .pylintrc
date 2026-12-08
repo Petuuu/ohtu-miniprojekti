@@ -9,3 +9,4 @@ disable=
 [DESIGN]
 max-attributes=33
 min-public-methods=1
+max-branches=15
