@@ -98,6 +98,25 @@ def test_validate_year_zero_string_allowed():
     service.validate({"year": "0"})
 
 
+def test_validate_integer_key_raises():
+    service, _ = make_service()
+    with pytest.raises(ValueError) as e:
+        service.validate({"key": "123"})
+    assert "key must not be an integer" in str(e.value)
+
+
+def test_validate_key_with_hash_raises():
+    service, _ = make_service()
+    with pytest.raises(ValueError) as e:
+        service.validate({"key": "a#b"})
+    assert "key must not include character '#'" in str(e.value)
+
+
+def test_validate_key_with_text_and_integer_passes():
+    service, _ = make_service()
+    service.validate({"key": "stanford2020"})
+
+
 def test_create_reference_calls_validate_and_prevents_repository_on_validate_error():
     service, repo = make_service()
     args = {"key": "k1"}
