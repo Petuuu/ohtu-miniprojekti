@@ -160,6 +160,12 @@ form h3 {
     align-self: flex-start;
 }
 
+.search-actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
 .search-field,
 .search-filter {
     display: flex;
@@ -400,12 +406,24 @@ details[open] summary {
 }
 
 button[data-testid^="edit-"],
-button.button-neutral {
+button.button-neutral,
+a.button-neutral {
     background: var(--neutral);
 }
 button[data-testid^="edit-"]:hover,
-button.button-neutral:hover {
+button.button-neutral:hover,
+a.button-neutral:hover {
     background: var(--neutral-hover);
+}
+
+a.button-neutral {
+    display: inline-block;
+    padding: .3rem .7rem;
+    border-radius: var(--radius);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 500;
+    text-decoration: none;
 }
 
 button[data-testid^="delete-"] {

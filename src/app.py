@@ -366,7 +366,7 @@ def search_references():
             search_word=search_word,
             selected_types=selected_types,
             filter_values=filter_values,
-            search_performed=True,
+            has_searched=True,
         )
 
     filter_values.update(
@@ -399,7 +399,7 @@ def search_references():
         search_word=search_word,
         selected_types=selected_types,
         filter_values=filter_values,
-        search_performed=True,
+        has_searched=True,
     )
 
 

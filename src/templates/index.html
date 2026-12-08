@@ -93,7 +93,12 @@
         </details>
     </fieldset>
     </details>
-    <button type="submit" class="search">Search</button>
+    <div class="search-actions">
+        <button type="submit" class="search">Search</button>
+        {% if has_searched %}
+            <a href="{{ url_for('index') }}" id="reset-filters" class="button-neutral">Reset filters</a>
+        {% endif %}
+    </div>
 </form>
 
 <div class="references-header">
@@ -107,7 +112,7 @@
 
 
 {% if references|length == 0 %}
-    {% if search_performed|default(false) %}
+    {% if has_searched %}
         <p class="empty-state">No references matched search.</p>
     {% else %}
         <p class="empty-state">No references yet.</p>
