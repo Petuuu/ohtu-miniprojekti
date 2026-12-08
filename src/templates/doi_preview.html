@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+{% block title %}DOI preview{% endblock %}
+{% block body %}
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <div class="flash">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+<form id="doi-add-form" action="{{ url_for('add_doi_reference') }}" method="post">
+    <input type="hidden" name="doi" value="{{ doi }}">
+    {% for field, value in reference_values.items() if field not in ('key', 'entry_type', 'doi') and value %}
+        <input type="hidden" name="{{ field }}" value="{{ value }}">
+    {% endfor %}
+    {% for field, value in source_values.items() if value %}
+        <input type="hidden" name="_{{ field }}" value="{{ value }}">
+    {% endfor %}
+    <div>
+        <h2>DOI metadata</h2>
+        <p>Review metadata before adding reference.</p>
+        <div id="required-fields">
+            <div data-field="entry_type">
+                <label for="entry_type">Type*</label>
+                <select id="entry_type" name="entry_type" required>
+                    {% for entry_type in required_fields %}
+                        <option value="{{ entry_type }}" {% if selected_type == entry_type %}selected{% endif %}>{{ entry_type|capitalize }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div data-field="key">
+                <label for="key">Reference key*</label>
+                <input type="text" id="key" name="key" value="{{ key_value }}" maxlength="1000" required>
+            </div>
+        </div>
+        <div class="reference">
+            <dl>
+                <dt>DOI</dt>
+                <dd>{{ doi }}</dd>
+                {% for field, value in reference_fields.items() if field not in ('key', 'doi') %}
+                    <dt>{{ field.replace('_', ' ')|capitalize }}</dt>
+                    <dd>{{ value }}</dd>
+                {% endfor %}
+            </dl>
+        </div>
+    </div>
+</form>
+<div class="actions">
+    <input type="submit" id="submit" name="submit" value="Add" form="doi-add-form">
+    <form action="{{ url_for('index') }}" method="get">
+        <button type="submit" class="button-neutral">Cancel</button>
+    </form>
+</div>
+{% endblock %}

@@ -4,6 +4,7 @@ from flask import flash, redirect, render_template, request
 
 from config import app
 from services.bibtex_service import bibtex_service
+from services.doi_service import doi_service
 from services.reference_service import reference_service
 
 keys = [
@@ -196,6 +197,95 @@ def index():
         required_fields=required_fields,
         fields=keys,
     )
+
+
+@app.route("/doi/preview", methods=["POST"])
+def preview_doi():
+    doi = request.form.get("doi", "").strip()
+    result = doi_service.fetch_doi(doi)
+    if not result.ok:
+        flash(result.error or "Could not fetch DOI metadata")
+        return render_template(
+            "index.html",
+            references=reference_service.get_references(),
+            form_values={},
+            required_fields=required_fields,
+            fields=keys,
+            doi_value=doi,
+        )
+
+    reference_values = doi_service.to_reference_values(result.metadata, doi)
+    source_values = {
+        key[1:]: value for key, value in reference_values.items() if key.startswith("_")
+    }
+    reference_values = {
+        key: value for key, value in reference_values.items() if not key.startswith("_")
+    }
+    return render_template(
+        "doi_preview.html",
+        doi=doi,
+        key_value="",
+        selected_type="article",
+        reference_values=reference_values,
+        reference_fields={
+            key: value for key, value in reference_values.items()
+            if value and key != "entry_type"
+        },
+        required_fields=required_fields,
+        source_values=source_values,
+    )
+
+
+@app.route("/doi/add", methods=["POST"])
+def add_doi_reference():
+    args = {
+        key: request.form.get(key) or None
+        for key in keys
+        if key not in ("key", "entry_type")
+    }
+    args["key"] = request.form.get("key", "").strip()
+    selected_type = request.form.get("entry_type", "article")
+    if selected_type not in required_fields:
+        selected_type = "article"
+        error = "Invalid reference type"
+    else:
+        error = None
+    source_values = {
+        "container_title": request.form.get("_container_title", ""),
+        "event_title": request.form.get("_event_title", ""),
+        "institution": request.form.get("_institution", ""),
+        "school": request.form.get("_school", ""),
+    }
+    doi_service.apply_entry_type(args, selected_type, source_values)
+    doi = request.form.get("doi", "")
+
+    if not error and not args["key"]:
+        error = "key cannot be empty"
+    elif not error and reference_service.find_by_key(args["key"]):
+        error = "key was already taken"
+    elif not error:
+        try:
+            reference_service.create_reference(args)
+        except ValueError as exc:
+            error = str(exc)
+
+    if error:
+        flash(error)
+        return render_template(
+            "doi_preview.html",
+            doi=doi,
+            key_value=args["key"],
+            selected_type=selected_type,
+            reference_values=args,
+            reference_fields={
+                key: value for key, value in args.items()
+                if value and key not in ("key", "entry_type")
+            },
+            required_fields=required_fields,
+            source_values=source_values,
+        )
+
+    return redirect("/")
 
 
 @app.route("/search", methods=["POST"])
