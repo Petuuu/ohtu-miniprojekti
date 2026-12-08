@@ -79,6 +79,7 @@
                 <div class="type-filter-actions">
                     <button type="button" id="select-all-types">Select all</button>
                     <button type="button" id="clear-all-types" class="button-neutral">Clear all</button>
+                    <button type="button" id="choose-type-filter">Choose</button>
                 </div>
                 <div class="type-options">
                     {% for reference_type in reference_types %}
@@ -260,6 +261,16 @@
         updateTypeFilter();
     });
     updateTypeFilter();
+
+    const typeDropdown = document.querySelector(".type-dropdown");
+    document.getElementById("choose-type-filter").addEventListener("click", () => {
+        typeDropdown.open = false;
+    });
+    document.addEventListener("click", (event) => {
+        if (!typeDropdown.contains(event.target)) {
+            typeDropdown.open = false;
+        }
+    });
 </script>
 
 {% endblock %}
