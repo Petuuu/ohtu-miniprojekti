@@ -33,6 +33,7 @@ Search does not return unrelated references
     Should Be Equal As Integers  ${result_count}  1
 
 Invalid year range shows a validation message
+    Click  text=Filters
     Fill Text  [name=min_year]  2020
     Fill Text  [name=max_year]  2000
     Click  css=form[action="/search"] button
