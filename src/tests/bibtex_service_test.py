@@ -27,9 +27,7 @@ def test_generate_empty_list_returns_empty_string():
 def test_generate_exact_output_for_one_reference():
     service = make_service()
     ref = make_reference(fields={"author": "Doe, John", "title": "A title"})
-    expected = (
-        "@article{k1,\n" "\tauthor = {Doe, John},\n" "\ttitle = {A title},\n" "}\n\n"
-    )
+    expected = "@article{k1,\n\tauthor = {Doe, John},\n\ttitle = {A title},\n}\n\n"
     assert service.generate([ref]) == expected
 
 
