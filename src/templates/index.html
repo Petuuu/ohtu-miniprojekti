@@ -26,8 +26,8 @@
 
 <h2>Add by DOI</h2>
 <form action="{{ url_for('preview_doi') }}" method="post" class="search">
-    <label for="doi">DOI</label>
-    <input type="text" id="doi" name="doi" value="{{ doi_value|default('') }}" required>
+    <label for="doi-search">DOI</label>
+    <input type="text" id="doi-search" name="doi" value="{{ doi_value|default('') }}" required>
     <button type="submit">Fetch</button>
 </form>
 
