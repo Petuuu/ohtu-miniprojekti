@@ -1,7 +1,7 @@
-"""Provides operations for generating the BibTex document."""
+"""Provides operations for generating the BibTeX document."""
 
 
-class BibTexService:
+class BibTeXService:
     def generate(self, references):
         bibtex_code = ""
         for ref in references:
@@ -27,4 +27,4 @@ class BibTexService:
         return value
 
 
-bibtex_service = BibTexService()
+bibtex_service = BibTeXService()

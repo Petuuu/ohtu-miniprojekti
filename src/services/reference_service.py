@@ -25,8 +25,34 @@ class ReferenceService:
     def find_by_key(self, key):
         return self._repository.find_by_key(key)
 
+    def filter(self, reqs):
+        min_year, max_year = reqs["year"]
+        min_letter, max_letter = reqs["letters"]
+        selected_types = set(reqs["types"])
+        include_all_titles = min_letter == "A" and max_letter == "Z"
+        references = self.search_references(reqs["search"])
+        if reqs["search"] == "":
+            references = self.get_references()
+
+        return [
+            ref
+            for ref in references
+            if ref.entry_type in selected_types
+            and (
+                (ref.year is None and reqs.get("include_undated", False))
+                or (ref.year is not None and min_year <= int(ref.year) <= max_year)
+            )
+            and (
+                include_all_titles
+                or (ref.title and min_letter <= ref.title[0].upper() <= max_letter)
+            )
+        ]
+
     def validate(self, args):
         for key, value in args.items():
+            if key == "key" and (not isinstance(value, str) or not value.strip()):
+                raise ValueError("key cannot be empty")
+
             if value:
                 if key == "year":
                     try:
@@ -38,6 +64,9 @@ class ReferenceService:
                         raise ValueError("year must not be negative or in the future")
 
                 if key == "key":
+                    if " " in value:
+                        raise ValueError("key must not include whitespace")
+
                     try:
                         int(value)
                     except TypeError, ValueError:

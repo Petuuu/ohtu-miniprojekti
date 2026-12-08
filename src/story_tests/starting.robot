@@ -11,7 +11,7 @@ ${YEAR}     2025
 
 *** Test Cases ***
 After starting main page loads normally
-    Get Title  ==  Reference Manager
+    Get Title  ==  Pooki's Underpaid Reference Manager
 
 After adding a reference it shows on the main page
     [Teardown]  Remove References  woke
@@ -31,14 +31,27 @@ After deleting a reference it disappears from the main page
 After switching reference type in dropdown the field changes according to it
     Select Options By    id=entry_type    value    misc
     ${fields}=  Get Text  id=required-fields
-    Should Contain  ${fields}  Key
+    Should Contain  ${fields}  Citation key
     Should Not Contain  ${fields}  Author
+
+    Click  text=Optional fields
+    ${optional_fields}=  Get Text  id=optional-fields
+    Should Contain  ${optional_fields}  How published
+    Should Not Contain  ${optional_fields}  Address
+    Click  text=Other fields
+    ${other_fields}=  Get Text  id=other-fields
+    Should Contain  ${other_fields}  Address
 
     Select Options By    id=entry_type    value    article
     ${fields}=  Get Text  id=required-fields
-    Should Contain  ${fields}  Key
+    Should Contain  ${fields}  Citation key
     Should Contain  ${fields}  Author
     Should Not Contain  ${fields}  Chapter
+    ${optional_fields}=  Get Text  id=optional-fields
+    Should Contain  ${optional_fields}  Volume
+    Should Not Contain  ${optional_fields}  Address
+    ${other_fields}=  Get Text  id=other-fields
+    Should Contain  ${other_fields}  Address
 
 *** Keywords ***
 Add Reference

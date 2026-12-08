@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 
-{% block title %} Reference Manager {% endblock %}
+{% block title %} Pooki's Underpaid Reference Manager {% endblock %}
 {% block body %}
 
 {% with messages = get_flashed_messages() %}
@@ -11,37 +11,144 @@
     {% endif %}
 {% endwith %}
 
-<h2>Search references</h2>
-<form action="{{ url_for('search_references') }}" method="post" class="search">
-    <label for="search">Search by key or title</label>
-    <input type="search" id="search" name="search" required>
-    <button type="submit" class="search">Search</button>
-</form>
-
 <h2>Add a reference</h2>
 
 {% set form_action = url_for('add_reference') %}
 {% set submit_label = 'Add' %}
 {% include "_reference_form.html" with context %}
 
-<div style="display: flex; justify-content: space-between;">
+<h2>Add by DOI</h2>
+<form action="{{ url_for('preview_doi') }}" method="post" class="search">
+    <label for="doi-search">DOI</label>
+    <input type="text" id="doi-search" name="doi" value="{{ doi_value|default('') }}" required>
+    <button type="submit">Fetch</button>
+</form>
+
+
+<h2>Search references</h2>
+<form action="{{ url_for('search_references') }}" method="post" class="search">
+    <div class="search-field">
+        <label for="search">Search by key or title</label>
+        <input type="search" id="search" name="search" value="{{ search_word|default('') }}">
+    </div>
+    <details {% if has_searched %}open{% endif %}>
+    <summary>Filters</summary>
+    <div class="search-filter-row">
+        <fieldset class="search-filter">
+            <legend>Year</legend>
+            <div class="range-slider" data-format="number"
+                data-min-input="min_year" data-max-input="max_year">
+                <div class="range-slider__track">
+                    <div class="range-slider__fill"></div>
+                    <input type="range" class="range-slider__input" data-role="min" min="0" max="{{ filter_values.max_year_limit }}"
+                        step="1" value="{{ filter_values.min_year }}" aria-label="Minimum year">
+                    <input type="range" class="range-slider__input" data-role="max" min="0" max="{{ filter_values.max_year_limit }}"
+                        step="1" value="{{ filter_values.max_year }}" aria-label="Maximum year">
+                </div>
+                <div class="range-slider__output">
+                    <label for="min_year">From</label>
+                    <input type="number" id="min_year" name="min_year" min="0"
+                        max="{{ filter_values.max_year_limit }}" step="1"
+                        value="{{ filter_values.min_year_text }}" required>
+                    <label for="max_year">To</label>
+                    <input type="number" id="max_year" name="max_year" min="0"
+                        max="{{ filter_values.max_year_limit }}" step="1"
+                        value="{{ filter_values.max_year_text }}" required>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="search-filter">
+            <legend>Title first letter</legend>
+            <div class="range-slider" data-format="letter"
+                data-min-input="min_letter" data-max-input="max_letter">
+                <div class="range-slider__track">
+                    <div class="range-slider__fill"></div>
+                    <input type="range" class="range-slider__input" data-role="min" min="65" max="90" step="1"
+                        value="{{ filter_values.min_letter }}" aria-label="First letter from">
+                    <input type="range" class="range-slider__input" data-role="max" min="65" max="90" step="1"
+                        value="{{ filter_values.max_letter }}" aria-label="First letter to">
+                </div>
+                <div class="range-slider__output">
+                    <label for="min_letter">From</label>
+                    <input type="text" id="min_letter" name="min_letter" maxlength="1"
+                        pattern="[A-Za-z]" value="{{ filter_values.min_letter_text }}" required>
+                    <label for="max_letter">To</label>
+                    <input type="text" id="max_letter" name="max_letter" maxlength="1"
+                        pattern="[A-Za-z]" value="{{ filter_values.max_letter_text }}" required>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <fieldset class="search-filter">
+        <legend>Reference types</legend>
+        <details class="type-dropdown">
+            <summary><span id="type-filter-summary" aria-live="polite">All types selected</span></summary>
+            <div class="type-dropdown-menu">
+                <div class="type-filter-actions">
+                    <button type="button" id="select-all-types">Select all</button>
+                    <button type="button" id="clear-all-types" class="neutral-button">Clear all</button>
+                    <button type="button" id="choose-type-filter">Choose</button>
+                </div>
+                <div class="type-options">
+                    {% for reference_type in reference_types %}
+                        <label for="type-{{ reference_type }}">
+                            <input type="checkbox" id="type-{{ reference_type }}" name="types"
+                                    value="{{ reference_type }}" {% if reference_type in selected_types %}checked{% endif %}>
+                            {{ reference_type }}
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </details>
+    </fieldset>
+    </details>
+    <div class="search-actions">
+        <button type="submit" class="search">Search</button>
+        {% if has_searched %}
+            <a href="{{ url_for('index') }}" id="reset-filters" class="neutral-button">Reset search keyword & filters</a>
+        {% endif %}
+    </div>
+</form>
+
+<div class="references-header">
     <h2>References</h2>
-    {% if references %}
-        <form action="{{ url_for('generate_bibtex') }}" method="post">
-            <button type="submit">Generate BibTex</button>
-        </form>
-    {% endif %}
+    <div class="controls">
+        {% if references %}
+            <label for="select-all" class="select-all-control">
+                <input type="checkbox" id="select-all" name="select-all" />
+                Select all
+            </label>
+            <form id="selected-references-form" action="{{ url_for('delete_selected') }}"
+                onsubmit="return confirmSelectedDeletion(event)"
+                method="post">
+            </form>
+            <button type="submit" id="delete-selected-button" data-testid="delete-selected"
+                form="selected-references-form"
+                disabled hidden>Delete selected</button>
+            <button type="submit" form="selected-references-form"
+                formaction="{{ url_for('generate_bibtex') }}">Generate BibTeX</button>
+        {% endif %}
+    </div>
 </div>
+
+
 {% if references|length == 0 %}
-    <p class="empty-state">No references yet.</p>
+    {% if has_searched %}
+        <p class="empty-state">No references matched search.</p>
+    {% else %}
+        <p class="empty-state">No references yet.</p>
+    {% endif %}
 {% else %}
+
     <div class="references">
         {% for reference in references %}
             <article class="reference">
-                <h3>{{ reference.title }}</h3>
+                <input type="checkbox" id="-{{ reference.key }}" name="selected_references"
+                    value="{{ reference.key }}" form="selected-references-form" />
+                <label for="-{{ reference.key }}" class="h3">@{{ reference.entry_type }}: {{ reference.title }}</label>
                 <dl>
                     {% for attribute, value in reference.dict.items() %}
-                        {% if value %}
+                        {% if value and attribute not in ('entry_type', 'title') %}
                             <dt>{{ attribute }}</dt>
                             <dd>{{ value }}</dd>
                         {% endif %}
@@ -61,6 +168,96 @@
             </article>
         {% endfor %}
     </div>
+    <script>
+        const selectAll = document.getElementById("select-all");
+        const referenceCheckboxes = document.querySelectorAll(".references .reference input[type='checkbox']");
+        const deleteSelectedButton = document.getElementById("delete-selected-button");
+
+        function updateDeleteSelectedButton() {
+            const checkedCount = document.querySelectorAll(
+                ".references .reference input[type='checkbox']:checked"
+            ).length;
+            deleteSelectedButton.disabled = checkedCount === 0;
+            deleteSelectedButton.hidden = checkedCount === 0;
+        }
+
+        function confirmSelectedDeletion(event) {
+            if (event.submitter && event.submitter.id !== "delete-selected-button") {
+                return true;
+            }
+
+            const checkedCount = document.querySelectorAll(
+                ".references .reference input[type='checkbox']:checked"
+            ).length;
+
+            if (checkedCount === 0) {
+                return false;
+            }
+
+            const label = checkedCount === 1 ? "reference" : "references";
+            return confirm(`Are you sure you want to delete ${checkedCount} selected ${label}?`);
+        }
+
+        selectAll.addEventListener("change", () => {
+            referenceCheckboxes.forEach((checkbox) => {
+                checkbox.checked = selectAll.checked;
+            });
+            updateDeleteSelectedButton();
+        });
+
+        referenceCheckboxes.forEach((checkbox) => {
+            checkbox.addEventListener("change", () => {
+                const checkedCount = document.querySelectorAll(
+                    ".references .reference input[type='checkbox']:checked"
+                ).length;
+                selectAll.checked = checkedCount === referenceCheckboxes.length;
+                selectAll.indeterminate = checkedCount > 0 && !selectAll.checked;
+                updateDeleteSelectedButton();
+            });
+        });
+
+        updateDeleteSelectedButton();
+    </script>
 {% endif %}
+
+<script>
+    const typeCheckboxes = Array.from(document.querySelectorAll('input[name="types"]'));
+    const typeSummary = document.getElementById("type-filter-summary");
+    const selectAllTypes = document.getElementById("select-all-types");
+    const clearAllTypes = document.getElementById("clear-all-types");
+
+    const updateTypeFilter = () => {
+        const selectedCount = typeCheckboxes.filter((checkbox) => checkbox.checked).length;
+        typeSummary.textContent = selectedCount === typeCheckboxes.length
+            ? "All types selected"
+            : selectedCount === 0
+                ? "No types selected"
+                : `${selectedCount} of ${typeCheckboxes.length} types selected`;
+        selectAllTypes.disabled = selectedCount === typeCheckboxes.length;
+        clearAllTypes.disabled = selectedCount === 0;
+    };
+
+    typeCheckboxes.forEach((checkbox) => checkbox.addEventListener("change", updateTypeFilter));
+    selectAllTypes.addEventListener("click", () => {
+        typeCheckboxes.forEach((checkbox) => { checkbox.checked = true; });
+        updateTypeFilter();
+    });
+    clearAllTypes.addEventListener("click", () => {
+        typeCheckboxes.forEach((checkbox) => { checkbox.checked = false; });
+        updateTypeFilter();
+    });
+    updateTypeFilter();
+
+    const typeDropdown = document.querySelector(".type-dropdown");
+    document.getElementById("choose-type-filter").addEventListener("click", () => {
+        typeDropdown.open = false;
+    });
+    document.addEventListener("click", (event) => {
+        if (!typeDropdown.contains(event.target)) {
+            typeDropdown.open = false;
+        }
+    });
+</script>
+<script src="{{ url_for('static', filename='scripts/range-slider.js') }}" defer></script>
 
 {% endblock %}
