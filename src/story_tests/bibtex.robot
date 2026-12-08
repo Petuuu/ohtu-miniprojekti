@@ -9,7 +9,7 @@ Test Setup  Go To  ${HOME_URL}
 Generate BibTeX opens export page with code block
     [Teardown]  Remove References  robot_bibtex_export
     Add Article For Export
-    Click  id=robot_bibtex_export
+    Click  id=-robot_bibtex_export
     Click  css=button[formaction="/generate_bibtex"]
     Get Url  *=  /generate_bibtex
     Get Text  h2  ==  BibTeX document
@@ -20,7 +20,7 @@ Generate BibTeX opens export page with code block
 Generated BibTeX has valid structure and reference content
     [Teardown]  Remove References  robot_bibtex_export
     Add Article For Export
-    Click  id=robot_bibtex_export
+    Click  id=-robot_bibtex_export
     Click  css=button[formaction="/generate_bibtex"]
     ${bibtex}=  Get Text  css=.code code
     ${bibtex}=  Strip String  ${bibtex}
@@ -36,8 +36,8 @@ Generate BibTeX includes only selected references
     Add Article  robot_bibtex_a  Author A  Title A  Journal A  2021
     Add Article  robot_bibtex_b  Author B  Title B  Journal B  2022
     Add Article  robot_bibtex_c  Author C  Title C  Journal C  2023
-    Check Checkbox  id=robot_bibtex_a
-    Check Checkbox  id=robot_bibtex_c
+    Check Checkbox  id=-robot_bibtex_a
+    Check Checkbox  id=-robot_bibtex_c
     Click  css=button[formaction="/generate_bibtex"]
     Get Url  *=  /generate_bibtex
     Get Text  h2  ==  BibTeX document
@@ -72,8 +72,8 @@ Delete Selected removes only selected references
     Add Article  robot_del_keep  Keep Author  Keep Title  Keep Journal  2020
     Add Article  robot_del1  Delete One  Delete Title  Delete Journal  2021
     Add Article  robot_del2  Delete Two  Delete Title  Delete Journal  2022
-    Check Checkbox  id=robot_del1
-    Check Checkbox  id=robot_del2
+    Check Checkbox  id=-robot_del1
+    Check Checkbox  id=-robot_del2
     Handle Future Dialogs  action=accept
     Click  id=delete-selected-button
     ${body}=  Get Text  body
@@ -85,9 +85,9 @@ Delete Selected is hidden when none selected
     [Teardown]  Remove References  robot_del_state
     Add Article  robot_del_state  State Author  State Title  State Journal  2020
     Get Element Count  css=#delete-selected-button:visible  ==  0
-    Check Checkbox  id=robot_del_state
+    Check Checkbox  id=-robot_del_state
     Get Element Count  css=#delete-selected-button:visible  ==  1
-    Uncheck Checkbox  id=robot_del_state
+    Uncheck Checkbox  id=-robot_del_state
     Get Element Count  css=#delete-selected-button:visible  ==  0   
 
 Select All checks every reference checkbox
@@ -106,7 +106,7 @@ Uncheck reference clears Select All
     Add Article  robot_select2  Select Two  Select Title  Select Journal  2022
     Check Checkbox  id=select-all
     Get Element Count  css=.references .reference input[type='checkbox']:checked  ==  2
-    Uncheck Checkbox  id=robot_select1
+    Uncheck Checkbox  id=-robot_select1
     Get Element Count  css=.references .reference input[type='checkbox']:checked  ==  1
     Get Element Count  css=#select-all:checked  ==  0
 
