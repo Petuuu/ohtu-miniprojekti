@@ -48,6 +48,8 @@
         <label for="search">Search by key or title</label>
         <input type="search" id="search" name="search" value="{{ search_word|default('') }}">
     </div>
+    <details>
+    <summary>Filters</summary>
     <div class="search-filter-row">
         <fieldset class="search-filter">
             <legend>Year</legend>
@@ -98,6 +100,7 @@
             {% endfor %}
         </div>
     </fieldset>
+    </details>
     <button type="submit" class="search">Search</button>
 </form>
 
