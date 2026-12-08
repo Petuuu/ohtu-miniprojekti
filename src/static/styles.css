@@ -94,6 +94,9 @@ h2 {
 
 .select-all-control input {
     margin: 0;
+}
+
+input[type="checkbox"] {
     accent-color: var(--accent);
 }
 
