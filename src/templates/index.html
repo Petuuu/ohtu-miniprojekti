@@ -89,11 +89,22 @@
 
 <div class="references-header">
     <h2>References</h2>
-    {% if references %}
-        <form action="{{ url_for('generate_bibtex') }}" method="post">
-            <button type="submit">Generate BibTex</button>
-        </form>
-    {% endif %}
+    <div class="controls">
+        {% if references %}
+            <label for="select-all" class="select-all-control">
+                <input type="checkbox" id="select-all" name="select-all" />
+                Select all
+            </label>
+            <form id="selected-references-form" action="{{ url_for('delete_selected') }}"
+                onsubmit="return confirmSelectedDeletion(event)"
+                method="post">
+            </form>
+            <button type="submit" id="delete-selected-button" form="selected-references-form"
+                disabled hidden>Delete selected</button>
+            <button type="submit" form="selected-references-form"
+                formaction="{{ url_for('generate_bibtex') }}">Generate BibTeX</button>
+        {% endif %}
+    </div>
 </div>
 
 
@@ -108,7 +119,9 @@
     <div class="references">
         {% for reference in references %}
             <article class="reference">
-                <h3>@{{ reference.entry_type }}: {{ reference.title }}</h3>
+                <input type="checkbox" id="-{{ reference.key }}" name="selected_references"
+                    value="{{ reference.key }}" form="selected-references-form" />
+                <label for="-{{ reference.key }}" class="h3">@{{ reference.entry_type }}: {{ reference.title }}</label>
                 <dl>
                     {% for attribute, value in reference.dict.items() %}
                         {% if value and attribute not in ('entry_type', 'title') %}
@@ -131,6 +144,56 @@
             </article>
         {% endfor %}
     </div>
+    <script>
+        const selectAll = document.getElementById("select-all");
+        const referenceCheckboxes = document.querySelectorAll(".references .reference input[type='checkbox']");
+        const deleteSelectedButton = document.getElementById("delete-selected-button");
+
+        function updateDeleteSelectedButton() {
+            const checkedCount = document.querySelectorAll(
+                ".references .reference input[type='checkbox']:checked"
+            ).length;
+            deleteSelectedButton.disabled = checkedCount === 0;
+            deleteSelectedButton.hidden = checkedCount === 0;
+        }
+
+        function confirmSelectedDeletion(event) {
+            if (event.submitter && event.submitter.id !== "delete-selected-button") {
+                return true;
+            }
+
+            const checkedCount = document.querySelectorAll(
+                ".references .reference input[type='checkbox']:checked"
+            ).length;
+
+            if (checkedCount === 0) {
+                return false;
+            }
+
+            const label = checkedCount === 1 ? "reference" : "references";
+            return confirm(`Are you sure you want to delete ${checkedCount} selected ${label}?`);
+        }
+
+        selectAll.addEventListener("change", () => {
+            referenceCheckboxes.forEach((checkbox) => {
+                checkbox.checked = selectAll.checked;
+            });
+            updateDeleteSelectedButton();
+        });
+
+        referenceCheckboxes.forEach((checkbox) => {
+            checkbox.addEventListener("change", () => {
+                const checkedCount = document.querySelectorAll(
+                    ".references .reference input[type='checkbox']:checked"
+                ).length;
+                selectAll.checked = checkedCount === referenceCheckboxes.length;
+                selectAll.indeterminate = checkedCount > 0 && !selectAll.checked;
+                updateDeleteSelectedButton();
+            });
+        });
+
+        updateDeleteSelectedButton();
+    </script>
 {% endif %}
 
 <script>

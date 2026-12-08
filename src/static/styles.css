@@ -61,7 +61,58 @@ h2 {
     font-size: 1.25rem;
 }
 
-h3 {
+.bibtex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.75rem;
+    padding-bottom: .4rem;
+}
+
+.references-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.75rem;
+    padding-bottom: .4rem;
+    border-bottom: 2px solid var(--accent);
+}
+
+.references-header h2 {
+    margin: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.controls form {
+    margin: 0;
+}
+
+.select-all-control {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--text);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.select-all-control input {
+    margin: 0;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--accent);
+}
+
+h3, .h3 {
+    color: black;
     margin: 0 0 .35rem;
     font-size: 1rem;
     font-weight: 600;
@@ -328,11 +379,11 @@ details[open] summary {
 }
 
 button[data-testid^="edit-"],
-button.button-neutral {
+button.neutral-button {
     background: var(--neutral);
 }
 button[data-testid^="edit-"]:hover,
-button.button-neutral:hover {
+button.neutral-button:hover {
     background: var(--neutral-hover);
 }
 
