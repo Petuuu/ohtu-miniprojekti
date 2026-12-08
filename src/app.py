@@ -221,12 +221,26 @@ def preview_doi():
     result = doi_service.fetch_doi(doi)
     if not result.ok:
         flash(result.error or "Could not fetch DOI metadata")
+        current_year = datetime.now().year
         return render_template(
             "index.html",
             references=reference_service.get_references(),
             form_values={},
             required_fields=required_fields,
             fields=keys,
+            reference_types=list(required_fields),
+            selected_types=list(required_fields),
+            filter_values={
+                "min_year": 0,
+                "max_year": current_year,
+                "max_year_limit": current_year,
+                "min_year_text": 0,
+                "max_year_text": current_year,
+                "min_letter": ord("A"),
+                "max_letter": ord("Z"),
+                "min_letter_text": "A",
+                "max_letter_text": "Z",
+            },
             doi_value=doi,
         )
 
