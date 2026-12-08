@@ -40,6 +40,22 @@ Invalid year range shows a validation message
     ${message}=  Get Text  css=.flash
     Should Be Equal  ${message}  Minimum year must not exceed maximum year
 
+Reference type filter supports selecting and clearing all
+    Click  text=Filters
+    Click  css=.type-dropdown > summary
+    ${type_count}=  Get Element Count  css=input[name="types"]
+    ${selected_count}=  Get Element Count  css=input[name="types"]:checked
+    Should Be Equal As Integers  ${selected_count}  ${type_count}
+    Click  id=clear-all-types
+    ${selected_count}=  Get Element Count  css=input[name="types"]:checked
+    Should Be Equal As Integers  ${selected_count}  0
+    Click  id=select-all-types
+    ${selected_count}=  Get Element Count  css=input[name="types"]:checked
+    Should Be Equal As Integers  ${selected_count}  ${type_count}
+    Click  id=type-article
+    ${selected_count}=  Get Element Count  css=input[name="types"]:checked
+    Should Be True  ${selected_count} < ${type_count}
+
 *** Keywords ***
 Add Reference
     [Arguments]    ${key}    ${title}

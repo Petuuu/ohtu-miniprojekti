@@ -73,15 +73,24 @@
     </div>
     <fieldset class="search-filter">
         <legend>Reference types</legend>
-        <div class="type-options">
-            {% for reference_type in reference_types %}
-                <label for="type-{{ reference_type }}">
-                    <input type="checkbox" id="type-{{ reference_type }}" name="types"
-                            value="{{ reference_type }}" {% if reference_type in selected_types %}checked{% endif %}>
-                    {{ reference_type }}
-                </label>
-            {% endfor %}
-        </div>
+        <details class="type-dropdown">
+            <summary><span id="type-filter-summary" aria-live="polite">All types selected</span></summary>
+            <div class="type-dropdown-menu">
+                <div class="type-filter-actions">
+                    <button type="button" id="select-all-types">Select all</button>
+                    <button type="button" id="clear-all-types" class="button-neutral">Clear all</button>
+                </div>
+                <div class="type-options">
+                    {% for reference_type in reference_types %}
+                        <label for="type-{{ reference_type }}">
+                            <input type="checkbox" id="type-{{ reference_type }}" name="types"
+                                    value="{{ reference_type }}" {% if reference_type in selected_types %}checked{% endif %}>
+                            {{ reference_type }}
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+        </details>
     </fieldset>
     </details>
     <button type="submit" class="search">Search</button>
@@ -156,6 +165,33 @@
         slider.addEventListener("input", updateFromSlider);
         input.addEventListener("input", updateFromInput);
     });
+
+    const typeCheckboxes = Array.from(document.querySelectorAll('input[name="types"]'));
+    const typeSummary = document.getElementById("type-filter-summary");
+    const selectAllTypes = document.getElementById("select-all-types");
+    const clearAllTypes = document.getElementById("clear-all-types");
+
+    const updateTypeFilter = () => {
+        const selectedCount = typeCheckboxes.filter((checkbox) => checkbox.checked).length;
+        typeSummary.textContent = selectedCount === typeCheckboxes.length
+            ? "All types selected"
+            : selectedCount === 0
+                ? "No types selected"
+                : `${selectedCount} of ${typeCheckboxes.length} types selected`;
+        selectAllTypes.disabled = selectedCount === typeCheckboxes.length;
+        clearAllTypes.disabled = selectedCount === 0;
+    };
+
+    typeCheckboxes.forEach((checkbox) => checkbox.addEventListener("change", updateTypeFilter));
+    selectAllTypes.addEventListener("click", () => {
+        typeCheckboxes.forEach((checkbox) => { checkbox.checked = true; });
+        updateTypeFilter();
+    });
+    clearAllTypes.addEventListener("click", () => {
+        typeCheckboxes.forEach((checkbox) => { checkbox.checked = false; });
+        updateTypeFilter();
+    });
+    updateTypeFilter();
 </script>
 
 {% endblock %}
