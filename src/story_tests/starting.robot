@@ -11,7 +11,7 @@ ${YEAR}     2025
 
 *** Test Cases ***
 After starting main page loads normally
-    Get Title  ==  Reference Manager
+    Get Title  ==  Pooki's Underpaid Reference Manager
 
 After adding a reference it shows on the main page
     [Teardown]  Remove References  woke
