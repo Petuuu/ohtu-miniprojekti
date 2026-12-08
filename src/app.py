@@ -189,16 +189,19 @@ app.jinja_env.filters["label"] = lambda attribute: field_labels.get(
 )
 
 
-def render_index(references, **context):
+@app.route("/")
+def index():
+    references = reference_service.get_references()
     current_year = datetime.now().year
-    template_context = {
-        "references": references,
-        "form_values": {},
-        "required_fields": required_fields,
-        "fields": keys,
-        "reference_types": list(required_fields),
-        "selected_types": list(required_fields),
-        "filter_values": {
+    return render_template(
+        "index.html",
+        references=references,
+        form_values={},
+        required_fields=required_fields,
+        fields=keys,
+        reference_types=list(required_fields),
+        selected_types=list(required_fields),
+        filter_values={
             "min_year": 0,
             "max_year": current_year,
             "max_year_limit": current_year,
@@ -209,15 +212,7 @@ def render_index(references, **context):
             "min_letter_text": "A",
             "max_letter_text": "Z",
         },
-    }
-    template_context.update(context)
-    return render_template("index.html", **template_context)
-
-
-@app.route("/")
-def index():
-    references = reference_service.get_references()
-    return render_index(references)
+    )
 
 
 @app.route("/doi/preview", methods=["POST"])
@@ -347,8 +342,13 @@ def search_references():
             raise ValueError("Starting title letter must not exceed ending letter")
     except ValueError as error:
         flash(str(error))
-        return render_index(
-            reference_service.get_references(),
+        return render_template(
+            "index.html",
+            references=reference_service.get_references(),
+            form_values={},
+            required_fields=required_fields,
+            fields=keys,
+            reference_types=list(required_fields),
             search_word=search_word,
             selected_types=selected_types,
             filter_values=filter_values,
@@ -375,8 +375,13 @@ def search_references():
         }
     )
 
-    return render_index(
-        references,
+    return render_template(
+        "index.html",
+        references=references,
+        form_values={},
+        required_fields=required_fields,
+        fields=keys,
+        reference_types=list(required_fields),
         search_word=search_word,
         selected_types=selected_types,
         filter_values=filter_values,
@@ -392,13 +397,53 @@ def add_reference():
     if reference_service.find_by_key(args["key"]):
         flash("key was already taken")
         references = reference_service.get_references()
-        return render_index(references, form_values=args)
+        current_year = datetime.now().year
+        return render_template(
+            "index.html",
+            references=references,
+            form_values=args,
+            required_fields=required_fields,
+            fields=keys,
+            reference_types=list(required_fields),
+            selected_types=list(required_fields),
+            filter_values={
+                "min_year": 0,
+                "max_year": current_year,
+                "max_year_limit": current_year,
+                "min_year_text": 0,
+                "max_year_text": current_year,
+                "min_letter": ord("A"),
+                "max_letter": ord("Z"),
+                "min_letter_text": "A",
+                "max_letter_text": "Z",
+            },
+        )
     try:
         reference_service.create_reference(args)
     except ValueError as e:
         flash(str(e))
         references = reference_service.get_references()
-        return render_index(references, form_values=args)
+        current_year = datetime.now().year
+        return render_template(
+            "index.html",
+            references=references,
+            form_values=args,
+            required_fields=required_fields,
+            fields=keys,
+            reference_types=list(required_fields),
+            selected_types=list(required_fields),
+            filter_values={
+                "min_year": 0,
+                "max_year": current_year,
+                "max_year_limit": current_year,
+                "min_year_text": 0,
+                "max_year_text": current_year,
+                "min_letter": ord("A"),
+                "max_letter": ord("Z"),
+                "min_letter_text": "A",
+                "max_letter_text": "Z",
+            },
+        )
 
     return redirect("/")
 
