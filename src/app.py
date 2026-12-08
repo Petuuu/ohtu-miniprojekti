@@ -295,8 +295,10 @@ def generate_bibtex():
         reference_service.find_by_key(key)
         for key in request.form.getlist("selected_references")
     ]
-    references = bibtex_service.generate(references)
-    return render_template("bibtex.html", references=references)
+    if not references:
+        references = reference_service.get_references()
+    bibtex_code = bibtex_service.generate(references)
+    return render_template("bibtex.html", bibtex_code=bibtex_code)
 
 
 @app.route("/delete_selected", methods=["POST"])
