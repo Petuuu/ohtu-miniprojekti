@@ -17,6 +17,12 @@
 {% set submit_label = 'Add' %}
 {% include "_reference_form.html" with context %}
 
+<h2>Add by DOI</h2>
+<form action="{{ url_for('preview_doi') }}" method="post" class="search">
+    <label for="doi-search">DOI</label>
+    <input type="text" id="doi-search" name="doi" value="{{ doi_value|default('') }}" required>
+    <button type="submit">Fetch</button>
+</form>
 
 
 <h2>Search references</h2>
@@ -81,13 +87,6 @@
     <button type="submit" class="search">Search</button>
 </form>
 
-<h2>Add by DOI</h2>
-<form action="{{ url_for('preview_doi') }}" method="post" class="search">
-    <label for="doi-search">DOI</label>
-    <input type="text" id="doi-search" name="doi" value="{{ doi_value|default('') }}" required>
-    <button type="submit">Fetch</button>
-</form>
-
 <div class="references-header">
     <h2>References</h2>
     {% if references %}
@@ -97,18 +96,15 @@
     {% endif %}
 </div>
 
+
 {% if references|length == 0 %}
     {% if search_performed|default(false) %}
         <p class="empty-state">No references matched search.</p>
     {% else %}
         <p class="empty-state">No references yet.</p>
     {% endif %}
-    {% if search_performed|default(false) %}
-        <p class="empty-state">No references matched search.</p>
-    {% else %}
-        <p class="empty-state">No references yet.</p>
-    {% endif %}
 {% else %}
+
     <div class="references">
         {% for reference in references %}
             <article class="reference">
