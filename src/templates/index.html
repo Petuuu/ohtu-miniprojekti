@@ -37,7 +37,7 @@
                 method="post">
             </form>
             <button type="submit" id="delete-selected-button" form="selected-references-form"
-                disabled>Delete selected</button>
+                disabled hidden>Delete selected</button>
             <button type="submit" form="selected-references-form"
                 formaction="{{ url_for('generate_bibtex') }}">Generate BibTeX</button>
         {% endif %}
@@ -84,6 +84,7 @@
                 ".references .reference input[type='checkbox']:checked"
             ).length;
             deleteSelectedButton.disabled = checkedCount === 0;
+            deleteSelectedButton.hidden = checkedCount === 0;
         }
 
         function confirmSelectedDeletion(event) {
