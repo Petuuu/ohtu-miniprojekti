@@ -56,6 +56,16 @@ Reference type filter supports selecting and clearing all
     ${selected_count}=  Get Element Count  css=input[name="types"]:checked
     Should Be True  ${selected_count} < ${type_count}
 
+Reset filters returns to the home page after searching
+    ${reset_button_count}=  Get Element Count  id=reset-filters
+    Should Be Equal As Integers  ${reset_button_count}  0
+    Click  css=form[action="/search"] button[type=submit]
+    ${reset_button_count}=  Get Element Count  id=reset-filters
+    Should Be Equal As Integers  ${reset_button_count}  1
+    Click  id=reset-filters
+    ${url}=  Get Url
+    Should Be Equal  ${url}  ${HOME_URL}/
+
 *** Keywords ***
 Add Reference
     [Arguments]    ${key}    ${title}

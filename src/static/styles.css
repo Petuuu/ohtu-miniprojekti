@@ -211,6 +211,12 @@ form h3 {
     align-self: flex-start;
 }
 
+.search-actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
 .search-field,
 .search-filter {
     display: flex;
@@ -457,6 +463,16 @@ button.neutral-button {
 button[data-testid^="edit-"]:hover,
 button.neutral-button:hover {
     background: var(--neutral-hover);
+}
+
+a.button-neutral {
+    display: inline-block;
+    padding: .3rem .7rem;
+    border-radius: var(--radius);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 500;
+    text-decoration: none;
 }
 
 button[data-testid^="delete-"] {
