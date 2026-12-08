@@ -15,7 +15,7 @@ Search returns matching references
     Add Reference  robot_search_expected_one  SearchExpectedMarker first
     Add Reference  robot_search_expected_two  SearchExpectedMarker second
     Fill Text  [name=search]  SearchExpectedMarker
-    Click  css=form[action="/search"] button
+    Click  css=form[action="/search"] button[type=submit]
     ${results}=  Get Text  css=.references
     Should Contain  ${results}  SearchExpectedMarker first
     Should Contain  ${results}  SearchExpectedMarker second
@@ -25,7 +25,7 @@ Search does not return unrelated references
     Add Reference  robot_search_extra_match  UniqueSearchTarget
     Add Reference  robot_search_extra_unrelated  UnrelatedSearchResult
     Fill Text  [name=search]  UniqueSearchTarget
-    Click  css=form[action="/search"] button
+    Click  css=form[action="/search"] button[type=submit]
     ${results}=  Get Text  css=.references
     ${result_count}=  Get Element Count  css=.references article
     Should Contain  ${results}  UniqueSearchTarget
@@ -36,7 +36,7 @@ Invalid year range shows a validation message
     Click  text=Filters
     Fill Text  [name=min_year]  2020
     Fill Text  [name=max_year]  2000
-    Click  css=form[action="/search"] button
+    Click  css=form[action="/search"] button[type=submit]
     ${message}=  Get Text  css=.flash
     Should Be Equal  ${message}  Minimum year must not exceed maximum year
 
