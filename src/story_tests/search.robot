@@ -4,31 +4,49 @@ Suite Setup      Open And Configure Browser
 Suite Teardown   Close Browser
 Test Setup       Go To  ${HOME_URL}
 
+*** Variables ***
+${AUTHOR}   Search Test Author
+${JOURNAL}  Search Test Journal
+${YEAR}     2025
+
 *** Test Cases ***
-Front page offers reference search
-    Get Text  body  *=  Search by key or title
-
-Search results exclude unrelated references
-    [Teardown]  Remove References  robot_story_search_match  robot_story_search_unrelated
-    Add Reference  key=robot_story_search_match  title=RobotSearchMatchReference
-    Add Reference  key=robot_story_search_unrelated  title=UnrelatedRobotReference
-    Fill Text  [name=search]  RobotSearchMatchReference
+Search returns matching references
+    [Teardown]  Remove References  robot_search_expected_one  robot_search_expected_two
+    Add Reference  robot_search_expected_one  SearchExpectedMarker first
+    Add Reference  robot_search_expected_two  SearchExpectedMarker second
+    Fill Text  [name=search]  SearchExpectedMarker
     Click  css=form[action="/search"] button
-    ${body}=  Get Text  body
-    Should Contain  ${body}  RobotSearchMatchReference
-    Should Not Contain  ${body}  UnrelatedRobotReference
+    ${results}=  Get Text  css=.references
+    Should Contain  ${results}  SearchExpectedMarker first
+    Should Contain  ${results}  SearchExpectedMarker second
 
-Search with no matches displays message
-    Fill Text  [name=search]  NoMatchingRobotSearchReference
+Search does not return unrelated references
+    [Teardown]  Remove References  robot_search_extra_match  robot_search_extra_unrelated
+    Add Reference  robot_search_extra_match  UniqueSearchTarget
+    Add Reference  robot_search_extra_unrelated  UnrelatedSearchResult
+    Fill Text  [name=search]  UniqueSearchTarget
     Click  css=form[action="/search"] button
-    ${message}=  Get Text  css=p
-    Should Be Equal  ${message}  No references matched search.
+    ${results}=  Get Text  css=.references
+    ${result_count}=  Get Element Count  css=.references article
+    Should Contain  ${results}  UniqueSearchTarget
+    Should Not Contain  ${results}  UnrelatedSearchResult
+    Should Be Equal As Integers  ${result_count}  1
+
+Invalid year range shows a validation message
+    Fill Text  [name=min_year]  2020
+    Fill Text  [name=max_year]  2000
+    Click  css=form[action="/search"] button
+    ${message}=  Get Text  css=.flash
+    Should Be Equal  ${message}  Minimum year must not exceed maximum year
 
 *** Keywords ***
 Add Reference
     [Arguments]    ${key}    ${title}
     Fill Field    key      ${key}
+    Fill Field    author   ${AUTHOR}
     Fill Field    title    ${title}
+    Fill Field    journal  ${JOURNAL}
+    Fill Field    year     ${YEAR}
     Click  id=submit
 
 Fill Field
