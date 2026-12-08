@@ -58,17 +58,6 @@ document.querySelectorAll(".range-slider").forEach((root) => {
 
     [minField, maxField].forEach((field) => field.addEventListener("input", pull));
 
-    minField.addEventListener("change", () => {
-        const max = parse(maxField.value);
-        if (max !== null && parse(minField.value) > max) minField.value = format(max);
-        pull();
-    });
-    maxField.addEventListener("change", () => {
-        const min = parse(minField.value);
-        if (min !== null && parse(maxField.value) < min) maxField.value = format(min);
-        pull();
-    });
-
     let dragging = null;
 
     const valueAt = (clientX) => {
