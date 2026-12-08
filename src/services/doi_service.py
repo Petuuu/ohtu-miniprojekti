@@ -23,7 +23,7 @@ class DOIResult:
 class DOIService:
     def fetch_doi(self, doi: str) -> DOIResult:
         if not isinstance(doi, str) or not doi.strip():
-            return DOIResult(error_code="invalid_doi", error="DOI cannot be empty")
+            return DOIResult(error_code="Invalid DOI", error="DOI cannot be empty")
 
         request = Request(
             f"https://doi.org/{quote(doi.strip(), safe='/')}",
@@ -33,25 +33,25 @@ class DOIService:
         try:
             with urlopen(request, timeout=15) as response:
                 data = json.load(response)
-        except HTTPError as exc:
+        except HTTPError:
             return DOIResult(
-                error_code="resolver_http_error",
-                error=f"DOI resolver returned HTTP {exc.code}",
+                error_code="DOI lookup failed",
+                error="Could not retrieve DOI metadata",
             )
         except (URLError, TimeoutError, OSError):
             return DOIResult(
-                error_code="resolver_unavailable",
+                error_code="Connection issue",
                 error="Could not reach DOI resolver",
             )
         except (json.JSONDecodeError, UnicodeDecodeError):
             return DOIResult(
-                error_code="invalid_response",
+                error_code="Invalid DOI response",
                 error="DOI resolver returned invalid JSON",
             )
 
         if not isinstance(data, dict):
             return DOIResult(
-                error_code="invalid_response",
+                error_code="Invalid DOI response",
                 error="DOI resolver returned unexpected data",
             )
 

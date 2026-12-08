@@ -26,7 +26,7 @@ def test_fetch_doi_rejects_empty_doi_without_network_call():
         result = DOIService().fetch_doi("  ")
 
     assert not result.ok
-    assert result.error_code == "invalid_doi"
+    assert result.error_code == "Invalid DOI"
     urlopen.assert_not_called()
 
 
@@ -35,10 +35,10 @@ def test_fetch_doi_rejects_empty_doi_without_network_call():
     [
         (
             HTTPError("https://doi.org/10.1234/missing", 404, "Not Found", None, None),
-            "resolver_http_error",
+            "DOI lookup failed",
         ),
-        (URLError("connection failed"), "resolver_unavailable"),
-        (TimeoutError(), "resolver_unavailable"),
+        (URLError("connection failed"), "Connection issue"),
+        (TimeoutError(), "Connection issue"),
     ],
 )
 def test_fetch_doi_returns_resolver_errors(failure, error_code):
@@ -48,6 +48,8 @@ def test_fetch_doi_returns_resolver_errors(failure, error_code):
     assert not result.ok
     assert result.error_code == error_code
     assert result.error
+    if isinstance(failure, HTTPError):
+        assert result.error == "Could not retrieve DOI metadata"
 
 
 @pytest.mark.parametrize("body", [b"not json", b"[]"])
@@ -56,4 +58,4 @@ def test_fetch_doi_returns_invalid_response_error(body):
         result = DOIService().fetch_doi("10.1234/example")
 
     assert not result.ok
-    assert result.error_code == "invalid_response"
+    assert result.error_code == "Invalid DOI response"
