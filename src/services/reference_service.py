@@ -59,6 +59,8 @@ class ReferenceService:
 
     def validate(self, args):
         for key, value in args.items():
+            if key == "key" and (not isinstance(value, str) or not value.strip()):
+                raise ValueError("key cannot be empty")
             if value:
                 if key == "year":
                     try:

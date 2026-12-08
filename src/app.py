@@ -269,25 +269,25 @@ def preview_doi():
 @app.route("/doi/add", methods=["POST"])
 def add_doi_reference():
     args = {
-        key: request.form.get(key) or None
+        key: (request.form.get(key) or "").strip() or None
         for key in keys
         if key not in ("key", "entry_type")
     }
     args["key"] = request.form.get("key", "").strip()
-    selected_type = request.form.get("entry_type", "article")
+    selected_type = request.form.get("entry_type", "article").strip()
     if selected_type not in required_fields:
         selected_type = "article"
         error = "Invalid reference type"
     else:
         error = None
     source_values = {
-        "container_title": request.form.get("_container_title", ""),
-        "event_title": request.form.get("_event_title", ""),
-        "institution": request.form.get("_institution", ""),
-        "school": request.form.get("_school", ""),
+        "container_title": request.form.get("_container_title", "").strip(),
+        "event_title": request.form.get("_event_title", "").strip(),
+        "institution": request.form.get("_institution", "").strip(),
+        "school": request.form.get("_school", "").strip(),
     }
     doi_service.apply_entry_type(args, selected_type, source_values)
-    doi = request.form.get("doi", "")
+    doi = request.form.get("doi", "").strip()
 
     if not error and not args["key"]:
         error = "key cannot be empty"
@@ -407,7 +407,8 @@ def search_references():
 def add_reference():
     args = {}
     for key in keys:
-        args[key] = request.form.get(key)
+        value = request.form.get(key)
+        args[key] = value.strip() if value is not None else None
     if reference_service.find_by_key(args["key"]):
         flash("key was already taken")
         references = reference_service.get_references()
@@ -485,7 +486,8 @@ def edit_reference(key):
     if request.method == "POST":
         args = {}
         for _key in keys:
-            args[_key] = request.form.get(_key)
+            value = request.form.get(_key)
+            args[_key] = value.strip() if value is not None else None
         if args["key"] != key and reference_service.find_by_key(args["key"]):
             flash("key was already taken")
             reference = reference_service.find_by_key(key)
