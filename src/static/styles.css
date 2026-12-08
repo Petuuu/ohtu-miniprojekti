@@ -457,15 +457,17 @@ details[open] summary {
 }
 
 button[data-testid^="edit-"],
-button.neutral-button {
+button.neutral-button,
+a.neutral-button {
     background: var(--neutral);
 }
 button[data-testid^="edit-"]:hover,
-button.neutral-button:hover {
+button.neutral-button:hover,
+a.neutral-button:hover {
     background: var(--neutral-hover);
 }
 
-a.button-neutral {
+a.neutral-button {
     display: inline-block;
     padding: .3rem .7rem;
     border-radius: var(--radius);

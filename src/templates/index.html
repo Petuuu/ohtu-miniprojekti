@@ -78,7 +78,7 @@
             <div class="type-dropdown-menu">
                 <div class="type-filter-actions">
                     <button type="button" id="select-all-types">Select all</button>
-                    <button type="button" id="clear-all-types" class="button-neutral">Clear all</button>
+                    <button type="button" id="clear-all-types" class="neutral-button">Clear all</button>
                     <button type="button" id="choose-type-filter">Choose</button>
                 </div>
                 <div class="type-options">
@@ -97,7 +97,7 @@
     <div class="search-actions">
         <button type="submit" class="search">Search</button>
         {% if has_searched %}
-            <a href="{{ url_for('index') }}" id="reset-filters" class="button-neutral">Reset search keyword & filters</a>
+            <a href="{{ url_for('index') }}" id="reset-filters" class="neutral-button">Reset search keyword & filters</a>
         {% endif %}
     </div>
 </form>

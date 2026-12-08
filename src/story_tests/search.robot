@@ -80,6 +80,8 @@ Reset filters returns to the home page after searching
     Should Be Equal As Integers  ${filters_open}  1
     ${reset_button_count}=  Get Element Count  id=reset-filters
     Should Be Equal As Integers  ${reset_button_count}  1
+    ${reset_button_states}=  Get Element States  id=reset-filters
+    Should Contain  ${reset_button_states}  visible
     Click  id=reset-filters
     ${url}=  Get Url
     Should Be Equal  ${url}  ${HOME_URL}/
