@@ -4,11 +4,11 @@ from unittest.mock import Mock
 
 import pytest
 
-from services.bibtex_service import BibTexService
+from services.bibtex_service import BibTeXService
 
 
 def make_service():
-    return BibTexService()
+    return BibTeXService()
 
 
 def make_reference(entry_type="article", key="k1", fields=None):
@@ -28,10 +28,7 @@ def test_generate_exact_output_for_one_reference():
     service = make_service()
     ref = make_reference(fields={"author": "Doe, John", "title": "A title"})
     expected = (
-        "@article{k1,\n"
-        "\tauthor = {Doe, John},\n"
-        "\ttitle = {A title},\n"
-        "}\n\n"
+        "@article{k1,\n" "\tauthor = {Doe, John},\n" "\ttitle = {A title},\n" "}\n\n"
     )
     assert service.generate([ref]) == expected
 
@@ -46,9 +43,7 @@ def test_generate_skips_key_and_entry_type_in_body():
 
 def test_generate_skips_falsy_fields():
     service = make_service()
-    ref = make_reference(
-        fields={"author": "", "year": None, "pages": 0, "title": "T"}
-    )
+    ref = make_reference(fields={"author": "", "year": None, "pages": 0, "title": "T"})
     output = service.generate([ref])
     assert "author" not in output
     assert "year" not in output
