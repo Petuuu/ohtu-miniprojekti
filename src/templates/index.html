@@ -49,9 +49,9 @@
     <div class="references">
         {% for reference in references %}
             <article class="reference">
-                <input type="checkbox" id="{{ reference.key }}" name="selected_references"
+                <input type="checkbox" id="-{{ reference.key }}" name="selected_references"
                     value="{{ reference.key }}" form="selected-references-form" />
-                <label for="{{ reference.key }}" class="h3">@{{ reference.entry_type }}: {{ reference.title }}</label>
+                <label for="-{{ reference.key }}" class="h3">@{{ reference.entry_type }}: {{ reference.title }}</label>
                 <dl>
                     {% for attribute, value in reference.dict.items() %}
                         {% if value and attribute not in ('entry_type', 'title') %}
