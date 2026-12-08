@@ -59,12 +59,18 @@ Reference type filter supports selecting and clearing all
 Reset filters returns to the home page after searching
     ${reset_button_count}=  Get Element Count  id=reset-filters
     Should Be Equal As Integers  ${reset_button_count}  0
+    ${filters_open}=  Get Element Count  css=form[action="/search"] > details[open]
+    Should Be Equal As Integers  ${filters_open}  0
     Click  css=form[action="/search"] button[type=submit]
+    ${filters_open}=  Get Element Count  css=form[action="/search"] > details[open]
+    Should Be Equal As Integers  ${filters_open}  1
     ${reset_button_count}=  Get Element Count  id=reset-filters
     Should Be Equal As Integers  ${reset_button_count}  1
     Click  id=reset-filters
     ${url}=  Get Url
     Should Be Equal  ${url}  ${HOME_URL}/
+    ${filters_open}=  Get Element Count  css=form[action="/search"] > details[open]
+    Should Be Equal As Integers  ${filters_open}  0
 
 *** Keywords ***
 Add Reference

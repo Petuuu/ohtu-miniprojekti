@@ -31,7 +31,7 @@
         <label for="search">Search by key or title</label>
         <input type="search" id="search" name="search" value="{{ search_word|default('') }}">
     </div>
-    <details>
+    <details {% if has_searched %}open{% endif %}>
     <summary>Filters</summary>
     <div class="search-filter-row">
         <fieldset class="search-filter">
