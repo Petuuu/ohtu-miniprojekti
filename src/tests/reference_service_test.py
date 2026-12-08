@@ -52,6 +52,33 @@ def test_get_search_remove_find_delegate_to_repository():
     repo.find_by_key.assert_called_once_with("k")
 
 
+def test_filter_default_letter_range_includes_nonletter_and_missing_titles():
+    service, repo = make_service()
+    references = [
+        Reference(key="digit", entry_type="article", title="2", year=3),
+        Reference(key="letter", entry_type="article", title="peli", year=205),
+        Reference(key="empty", entry_type="article", title="", year=1500),
+    ]
+    repo.search_references.return_value = references
+    repo.get_references.return_value = references
+
+    results = service.filter(
+        {
+            "search": "",
+            "year": (0, datetime.now().year),
+            "letters": ("A", "Z"),
+            "types": ["article"],
+            "include_undated": True,
+        }
+    )
+
+    assert [reference.key for reference in results] == [
+        "digit",
+        "letter",
+        "empty",
+    ]
+
+
 def test_validate_accepts_valid_args():
     service, _ = make_service()
     args = {"title": "T", "year": str(datetime.now().year), "abstract": "ok"}
