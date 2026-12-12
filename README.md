@@ -6,6 +6,7 @@
 - [Pelisäännöt](pelisaannot.md)
 - [Backlog](https://github.com/users/Petuuu/projects/3)
 - [OKD-klusteri](https://route-ohjelmistotuotanto-lahiopetus-2026-23.ext.okd-cs-test-0.k8s.cs.helsinki.fi/)
+- [Loppuraportti](raportti.pdf)
 
 ### definition of done:
 - Repo on ajan tasalla
